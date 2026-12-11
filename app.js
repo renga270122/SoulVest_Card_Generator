@@ -17,6 +17,7 @@ const state = {
     senderName: '',
     personalNote: '',
     cardLayout: 'letter',
+    cardDesign: (typeof window !== 'undefined' && window.SV_DESIGNS) ? window.SV_DESIGNS.stored() : 'festive',
     autoPhoto: false,
     suggestedMessage: ''
 };
@@ -119,10 +120,11 @@ function ensureCardStyles() {
 .svc-l-poster .svc-note{border-left:0;padding-left:0}
 .svc-l-poster .svc-brand{align-self:center}
 
-#svcLayouts{margin:14px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-#svcLayouts b{font-size:.9rem;margin-right:2px;color:#27173a}
-#svcLayouts button{background:#fff;border:1.5px solid #ecdfd0;color:#27173a;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;cursor:pointer;width:auto;margin:0;box-shadow:none}
-#svcLayouts button[aria-pressed="true"]{background:#27173a;border-color:#27173a;color:#fff}
+#svcLayouts,#svcDesigns{margin:14px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#svcLayouts b,#svcDesigns b{font-size:.9rem;margin-right:2px;color:#27173a}
+#svcLayouts button,#svcDesigns button{background:#fff;border:1.5px solid #ecdfd0;color:#27173a;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;cursor:pointer;width:auto;margin:0;box-shadow:none}
+#svcDesigns[hidden]{display:none}
+#svcLayouts button[aria-pressed="true"],#svcDesigns button[aria-pressed="true"]{background:#27173a;border-color:#27173a;color:#fff}
 @media (max-width:480px){#cardPreview.svc{padding:22px 16px 14px}#cardPreview.svc .svc-title{font-size:1.6rem}#cardPreview.svc-l-poster .svc-title{font-size:1.95rem}.svc-l-letter .svc-letter{padding-left:18px;padding-right:18px}}
 `;
     document.head.appendChild(style);
@@ -151,6 +153,66 @@ function renderLayoutPicker() {
     }
     picker.innerHTML = '<b>Layout</b>' + CARD_LAYOUTS.map(layout =>
         `<button type="button" data-layout="${layout.id}" aria-pressed="${layout.id === state.cardLayout}">${layout.label}</button>`
+    ).join('');
+    renderDesignPicker();
+}
+
+// ---- Festival design collection (designs.js) ----
+// The design the card is really drawn in: a colour style or interest colours picked on purpose count as "simple"
+function getEffectiveCardDesign() {
+    const collection = window.SV_DESIGNS;
+    if (!collection || !collection.has(state.eventType)) return null;
+    const chosenStyle = (state.designPreference || '').trim() ? parseDesignPreference(state.designPreference) : null;
+    if (chosenStyle && chosenStyle.tagline !== 'Special & Memorable') return 'simple';
+    const matchBox = document.getElementById('matchHobbyTheme');
+    const matchHobby = matchBox ? matchBox.checked : true;
+    if (matchHobby && (state.selectedHobbies || []).some(hobby => hobbyThemes[hobby])) return 'simple';
+    return collection.isDesign(state.cardDesign) ? state.cardDesign : 'festive';
+}
+
+// Picking a festival design replaces a colour style or interest colours chosen earlier
+function setCardDesign(designId) {
+    const collection = window.SV_DESIGNS;
+    if (!collection || !collection.isDesign(designId)) return;
+    state.cardDesign = designId;
+    collection.remember(designId);
+    if (designId !== 'simple') {
+        state.designPreference = '';
+        const styleField = document.getElementById('designPreference');
+        if (styleField) styleField.value = '';
+        document.querySelectorAll('.style-chip').forEach(chip => chip.setAttribute('aria-pressed', 'false'));
+        const matchBox = document.getElementById('matchHobbyTheme');
+        if (matchBox && (state.selectedHobbies || []).some(hobby => hobbyThemes[hobby])) matchBox.checked = false;
+    }
+    document.dispatchEvent(new CustomEvent('sv:designchange', { detail: designId }));
+}
+
+// Buttons under a finished festival card that switch its design
+function renderDesignPicker() {
+    const layouts = document.getElementById('svcLayouts');
+    if (!layouts) return;
+    let picker = document.getElementById('svcDesigns');
+    const effective = getEffectiveCardDesign();
+    if (!effective) {
+        if (picker) picker.hidden = true;
+        return;
+    }
+    if (!picker) {
+        picker = document.createElement('div');
+        picker.id = 'svcDesigns';
+        picker.setAttribute('role', 'group');
+        picker.setAttribute('aria-label', 'Card design');
+        layouts.insertAdjacentElement('beforebegin', picker);
+        picker.addEventListener('click', event => {
+            const button = event.target.closest('button[data-design]');
+            if (!button) return;
+            setCardDesign(button.dataset.design);
+            renderCard();
+        });
+    }
+    picker.hidden = false;
+    picker.innerHTML = '<b>Design</b>' + window.SV_DESIGNS.list.map(design =>
+        `<button type="button" data-design="${design.id}" aria-pressed="${design.id === effective}">${design.label}</button>`
     ).join('');
 }
 
@@ -1670,8 +1732,16 @@ function renderCard() {
         };
     }
     const cardPreview = document.getElementById('cardPreview');
-    cardPreview.style.background = designTheme.gradient;
-    const themePalette = getThemeTextPalette(designTheme.gradient);
+    // Festivals are drawn in the festival design collection unless the sender chose their own colours
+    const effectiveDesign = getEffectiveCardDesign();
+    const festivalLook = effectiveDesign ? window.SV_DESIGNS.look(state.eventType, effectiveDesign) : null;
+    if (festivalLook && eventTheme) {
+        designTheme = { ...designTheme, emoji: eventTheme.emoji, tagline: eventTheme.tagline };
+    }
+    cardPreview.style.background = festivalLook ? festivalLook.background : designTheme.gradient;
+    const themePalette = festivalLook
+        ? { textColor: festivalLook.text, mutedTextColor: festivalLook.muted, borderColor: festivalLook.line }
+        : getThemeTextPalette(designTheme.gradient);
     cardPreview.style.color = themePalette.textColor;
     
     let photoSource = state.photoData || '';
@@ -1679,8 +1749,8 @@ function renderCard() {
     if (!photoSource && festivalEvents.has(state.eventType)) {
         photoSource = getFestivalImageData(state.eventType) || '';
     }
-    // The letter layout keeps the round picture for the sender's own photo
-    if ((state.cardLayout || 'letter') === 'letter' && !photoIsOwn) {
+    // The letter layout and the festival designs keep the picture for the sender's own photo
+    if (((state.cardLayout || 'letter') === 'letter' || festivalLook) && !photoIsOwn) {
         photoSource = '';
     }
 
@@ -1754,7 +1824,9 @@ function renderCard() {
 
     const layout = CARD_LAYOUTS.some(item => item.id === state.cardLayout) ? state.cardLayout : 'letter';
     ensureCardStyles();
-    cardPreview.className = `preview-card svc svc-l-${layout}`;
+    cardPreview.className = `preview-card svc svc-l-${layout}${festivalLook ? ' ' + festivalLook.classes : ''}`;
+    cardPreview.style.setProperty('--svc-title', festivalLook ? festivalLook.title : themePalette.textColor);
+    cardPreview.style.setProperty('--svc-soft', festivalLook ? festivalLook.soft : '#fff3e2');
     cardPreview.style.setProperty('--svc-text', themePalette.textColor);
     cardPreview.style.setProperty('--svc-muted', themePalette.mutedTextColor);
     cardPreview.style.setProperty('--svc-line', themePalette.borderColor);
@@ -1767,6 +1839,8 @@ function renderCard() {
     } else {
         cardPreview.innerHTML = `${eyebrowHTML}<div class="svc-emoji">${headerEmoji}</div>${titleHTML}${picHTML}${letterHTML}${brandHTML}`;
     }
+    if (festivalLook) cardPreview.insertAdjacentHTML('afterbegin', festivalLook.ornaments);
+    renderDesignPicker();
     const picElement = cardPreview.querySelector('.svc-pic');
     if (picElement) {
         picElement.style.backgroundImage = `url("${photoSource}")`;

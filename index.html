@@ -146,7 +146,24 @@
         .top nav .nav-cta:hover { color: #fff; background: var(--plum); }
 
         /* Hero */
-        .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding: 34px 0 64px; }
+        .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-areas: "intro spot" "pick spot"; column-gap: 48px; row-gap: 8px; align-items: start; padding: 34px 0 64px; }
+        .hero-intro { grid-area: intro; } .hero-pick { grid-area: pick; }
+        .spot { grid-area: spot; align-self: center; border-radius: 26px; padding: 34px 28px 26px; text-align: center; box-shadow: var(--shadow); min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .spot.svc-has-top { padding-top: calc(15.5% + 18px); } .spot.svc-has-bottom { padding-bottom: calc(15.5% + 12px); }
+        .spot-when { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--s-line); border-radius: 999px; padding: 6px 13px; }
+        .spot-emoji { font-size: 4rem; line-height: 1.25; margin-top: 12px; }
+        .spot-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.15; color: var(--s-title); margin: 4px 0 10px; }
+        .spot-title.indic { font-family: 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Nirmala UI', system-ui, sans-serif; font-weight: 700; font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.5; letter-spacing: 0; }
+        .spot-sub { font-size: 1.02rem; opacity: .9; max-width: 24em; margin-bottom: 20px; }
+        .spot-cta { background: var(--coral); color: #fff; padding: 15px 24px; font-size: 1.05rem; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .7); }
+        .spot-cta:hover { background: var(--coral-dark); transform: translateY(-1px); }
+        .spot-designs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 22px; font-size: .85rem; font-weight: 700; }
+        .swatch { display: inline-flex; align-items: center; gap: 7px; background: rgba(255, 255, 255, .92); color: var(--ink); border: 2px solid transparent; border-radius: 999px; padding: 6px 12px 6px 7px; font-size: .86rem; }
+        .swatch i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .25); display: inline-block; }
+        .swatch[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: #fff; }
+        .design-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -8px 0 22px; font-weight: 700; color: var(--muted); }
+        .design-switch .swatch { border-color: var(--line); background: var(--white); }
+        .design-switch .swatch[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
         .eyebrow { display: inline-block; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--plum); background: #f1e4fb; padding: 7px 12px; border-radius: 999px; margin-bottom: 18px; }
         .hero h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); margin-bottom: 18px; }
         .hero h1 em { font-style: italic; color: var(--coral); }
@@ -162,7 +179,7 @@
         .lang-chip[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: #fff; }
         .form-section .lang-chips { margin-bottom: 0; gap: 8px; }
         .form-section .lang-chip { padding: 8px 13px; font-size: .95rem; }
-        .upcoming { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .upcoming { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
         .fest { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: var(--white); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: 0 4px 10px -8px rgba(39, 23, 58, .5); }
         .fest:hover { border-color: var(--coral); transform: translateY(-1px); }
         .fest[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -171,28 +188,18 @@
         .fest .f-when { font-weight: 600; font-size: .8rem; color: var(--coral-dark); }
         .fest[aria-pressed="true"] .f-when { color: var(--marigold); }
         .indic { font-family: 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Nirmala UI', system-ui, sans-serif; }
-        .sample.indic h3 { line-height: 1.45; } .sample.indic p { line-height: 1.7; }
         .preview-card:not([lang="en"]) .card-header h2 { line-height: 1.5; font-size: 1.7em; }
         .preview-card:not([lang="en"]) .card-message { line-height: 1.85; }
-        .cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-        .cal-item { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px; }
-        .cal-item:hover { border-color: var(--coral); }
-        .cal-item .c-emoji { font-size: 1.6rem; }
-        .cal-item b { display: block; font-size: .98rem; }
-        .cal-item span span { display: block; color: var(--muted); font-size: .84rem; }
+        .cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+        .cal-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; text-decoration: none; border-radius: 18px; padding: 22px 14px 18px; min-height: 172px; box-shadow: 0 10px 24px -18px rgba(39, 23, 58, .7); transition: transform .15s; }
+        .cal-item:hover { transform: translateY(-3px); }
+        .cal-item.svc-has-top { padding-top: calc(15.5% + 10px); } .cal-item.svc-has-bottom { padding-bottom: calc(15.5% + 8px); }
+        .cal-item .c-emoji { font-size: 2rem; line-height: 1.2; }
+        .cal-item b { display: block; font-size: 1.02rem; line-height: 1.35; color: var(--s-title); }
+        .cal-item .c-date { display: block; font-size: .82rem; font-weight: 600; opacity: .88; }
         .cal-note { margin-top: 16px; color: var(--muted); font-size: .9rem; }
         .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; color: var(--muted); font-weight: 600; font-size: .95rem; margin-top: 20px; }
         .trust li::before { content: "✓"; color: #1d8a4e; font-weight: 900; margin-right: 7px; }
-        .stack { position: relative; height: 430px; }
-        .sample { position: absolute; width: 290px; border-radius: 20px; padding: 26px 22px; color: #fff; text-align: center; box-shadow: var(--shadow); }
-        .sample h3 { font-size: 1.35rem; line-height: 1.2; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 2px solid rgba(255, 255, 255, .35); }
-        .sample p { font-size: .98rem; line-height: 1.55; }
-        .sample small { display: block; margin-top: 16px; opacity: .85; font-size: .78rem; }
-        .sample.s1 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); right: 20px; top: 70px; transform: rotate(4deg); z-index: 2; }
-        .sample.s2 { background: linear-gradient(135deg, #43186a 0%, #8a4fc2 100%); left: 0; top: 10px; transform: rotate(-7deg); }
-        .sample.s3 { background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); color: #3a2400; left: 30px; bottom: 0; transform: rotate(-2deg); z-index: 3; width: 230px; padding: 18px; }
-        .sample.s3 h3 { font-size: 1.1rem; border-bottom-color: rgba(58, 36, 0, .25); }
-        .stack-note { position: absolute; right: 0; bottom: -6px; font-size: .8rem; color: var(--muted); }
 
         /* Builder */
         .builder { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 56px 0 64px; scroll-margin-top: 0; }
@@ -297,17 +304,15 @@
 
         @media (max-width: 900px) {
             .top nav a:not(.nav-cta) { display: none; }
-            .hero { grid-template-columns: 1fr; gap: 28px; padding: 14px 0 44px; }
-            .stack { height: 250px; max-width: 360px; margin: 0 auto; width: 100%; }
-            .sample { width: 220px; padding: 18px 16px; }
-            .sample h3 { font-size: 1.05rem; padding-bottom: 10px; margin-bottom: 10px; }
-            .sample p { font-size: .82rem; }
-            .sample.s1 { right: 0; top: 34px; } .sample.s2 { top: 0; } .sample.s3 { display: none; }
-            .stack-note { display: none; }
+            .hero { grid-template-columns: 1fr; grid-template-areas: "intro" "spot" "pick"; row-gap: 22px; padding: 10px 0 44px; }
+            .hero h1 { margin-bottom: 10px; } .hero .lead { margin-bottom: 0; }
+            .spot { min-height: 0; padding: 26px 20px 22px; }
+            .spot-emoji { font-size: 3.2rem; margin-top: 8px; }
             .content { grid-template-columns: 1fr; gap: 26px; }
             .preview-section { position: static; }
             .steps, .tiles { grid-template-columns: 1fr; }
-            .upcoming, .cal { grid-template-columns: 1fr 1fr; }
+            .cal { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .cal-item { min-height: 150px; padding-left: 10px; padding-right: 10px; }
             .features { grid-template-columns: 1fr 1fr; }
             .section { padding: 48px 0; }
             .builder { padding: 40px 0 48px; }
@@ -321,7 +326,9 @@
             .preview-card { padding: 20px; min-height: 320px; }
             .card-header h2 { font-size: 1.5em; }
             .preview-card:not([lang="en"]) .card-header h2 { font-size: 1.3em; }
-            .cal { grid-template-columns: 1fr; }
+            .fest { padding: 10px 10px; } .fest .f-name { font-size: .88rem; }
+            .spot-cta { width: 100%; }
+            .spot-designs { gap: 6px; } .spot-designs .swatch { padding: 5px 9px 5px 6px; font-size: .8rem; } .spot-designs > span { display: none; }
             .card-message { font-size: 1em; }
             .features { grid-template-columns: 1fr; }
             .export-buttons { grid-template-columns: 1fr; }
@@ -349,10 +356,13 @@
 
     <main>
     <section class="wrap hero">
-        <div>
+        <div class="hero-intro">
             <span class="eyebrow">Free · No signup · 6 languages</span>
             <h1>Festival wishes in <em>your own language.</em></h1>
-            <p class="lead">Make a greeting card for Pongal, Ugadi, Onam, Diwali and every Indian festival, with the wishes written in Tamil, Kannada, Hindi, Telugu, Malayalam or English. Ready for WhatsApp in a minute.</p>
+            <p class="lead">Beautiful cards for every Indian festival, written in Tamil, Kannada, Hindi, Telugu, Malayalam or English. Ready for WhatsApp in a minute.</p>
+        </div>
+        <div class="spot svc-fd" id="spotlight" aria-live="polite"></div>
+        <div class="hero-pick">
             <p class="pick-label" id="langLabel">Write my card in</p>
             <div class="chips lang-chips" role="group" aria-labelledby="langLabel">
                 <button type="button" class="lang-chip" data-lang="en" aria-pressed="true">English</button>
@@ -362,27 +372,21 @@
                 <button type="button" class="lang-chip indic" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
                 <button type="button" class="lang-chip indic" data-lang="ml" lang="ml" aria-pressed="false">മലയാളം</button>
             </div>
-            <p class="pick-label" id="pickLabel">Coming up next</p>
+            <p class="pick-label" id="pickLabel">Also coming up</p>
             <div class="upcoming" id="upcomingFestivals" role="group" aria-labelledby="pickLabel"></div>
-            <div class="chips" role="group" aria-label="Other occasions">
+            <p class="pick-label" id="otherLabel">Or a family occasion</p>
+            <div class="chips" role="group" aria-labelledby="otherLabel">
                 <button type="button" class="chip" data-event="birthday" aria-pressed="false">🎂 Birthday</button>
                 <button type="button" class="chip" data-event="anniversary" aria-pressed="false">💑 Anniversary</button>
                 <button type="button" class="chip" data-event="wedding" aria-pressed="false">💍 Wedding</button>
                 <button type="button" class="chip" data-event="housewarming" aria-pressed="false">🏠 Housewarming</button>
                 <button type="button" class="chip" data-event="custom" aria-pressed="false">✨ Something else</button>
             </div>
-            <a class="cta" href="#create">Create your card <span aria-hidden="true">→</span></a>
             <ul class="trust">
                 <li>Free, as many cards as you like</li>
                 <li>No account needed</li>
                 <li>Send on WhatsApp or download</li>
             </ul>
-        </div>
-        <div class="stack" aria-hidden="true">
-            <div class="sample s2 indic" lang="ta"><h3>🌾 இனிய பொங்கல் நல்வாழ்த்துகள், Priya!</h3><p>பொங்கும் பொங்கல் போல உங்கள் வாழ்வில் மகிழ்ச்சியும் வளமும் பொங்கட்டும்.</p><small>அன்புடன்</small></div>
-            <div class="sample s1 indic" lang="kn"><h3>🌿 ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು, Arjun!</h3><p>ಈ ಹೊಸ ವರ್ಷ ನಿಮಗೆ ಹೊಸ ಭರವಸೆ ಮತ್ತು ಹೊಸ ಹರುಷವನ್ನು ತರಲಿ.</p><small>ಪ್ರೀತಿಯಿಂದ</small></div>
-            <div class="sample s3 indic" lang="hi"><h3>🪔 दिवाली की हार्दिक शुभकामनाएँ, Meera!</h3><p>शुभ दीपावली!</p></div>
-            <span class="stack-note">Sample cards</span>
         </div>
     </section>
 
@@ -627,7 +631,7 @@
         <div class="wrap">
             <div class="section-head"><h2 id="howTitle">Three steps, about a minute.</h2></div>
             <ol class="steps">
-                <li><h3>Pick a language and a festival</h3><p>Tamil, Kannada, Hindi, Telugu, Malayalam or English. Then choose the festival or family occasion.</p></li>
+                <li><h3>Pick a language and a festival</h3><p>Tamil, Kannada, Hindi, Telugu, Malayalam or English. Each festival comes with its own card designs.</p></li>
                 <li><h3>Add a name</h3><p>We write the wishes in that language. Add your own words, a photo or their interests if you want it more personal.</p></li>
                 <li><h3>Download or send</h3><p>Save the card as a PNG or PDF, or send it straight to WhatsApp, Instagram, Facebook or email.</p></li>
             </ol>
@@ -637,8 +641,11 @@
     <section class="section alt" id="calendar" aria-labelledby="calTitle">
         <div class="wrap">
             <div class="section-head">
-                <h2 id="calTitle">Never miss a festival.</h2>
-                <p>The festivals coming up, with their dates. Tap one to start its card.</p>
+                <h2 id="calTitle">The festival collection.</h2>
+                <p>Every festival has its own card design, in the order they arrive. Tap one to start its card.</p>
+            </div>
+            <div class="design-switch" id="designSwitch" role="group" aria-label="Card design">
+                <span>Show designs in</span>
             </div>
             <div class="cal" id="festivalCalendar"></div>
             <p class="cal-note">Dates marked ≈ depend on the moon sighting. Add this page to your home screen and it's one tap away at every festival.</p>
@@ -764,6 +771,7 @@
     </footer>
 
     <script src="lang.js"></script>
+    <script src="designs.js"></script>
     <script src="app.js"></script>
     <script>
         // Homepage behaviour: occasion shortcuts, style chips, and showing the finished card
@@ -786,23 +794,67 @@
             var whenText = function (item) { return item.days === 0 ? 'Today' : item.days === 1 ? 'Tomorrow' : 'In ' + item.days + ' days'; };
             var dateText = function (item, withYear) { return (item.approx ? '≈ ' : '') + item.when.toLocaleDateString('en-IN', withYear ? { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); };
             var upcomingBox = document.getElementById('upcomingFestivals');
-            if (soon.length) {
-                upcomingBox.innerHTML = soon.slice(0, 4).map(function (item) {
-                    return '<button type="button" class="fest" data-event="' + item.event + '" aria-pressed="false"><span class="f-emoji" aria-hidden="true">' + item.emoji + '</span><span class="f-name">' + esc(item.label) + '</span><span class="f-when">' + whenText(item) + ' · ' + dateText(item) + '</span></button>';
-                }).join('');
-                document.getElementById('festivalCalendar').innerHTML = soon.map(function (item) {
-                    return '<a class="cal-item" data-event="' + item.event + '" href="./?event=' + item.event + '#create"><span class="c-emoji" aria-hidden="true">' + item.emoji + '</span><span><b>' + esc(item.label) + '</b><span>' + dateText(item, true) + ' · ' + whenText(item).toLowerCase() + '</span></span></a>';
-                }).join('');
-            } else {
-                // The date list has run out: fall back to festival shortcuts without dates
-                document.getElementById('pickLabel').textContent = 'Pick a festival';
-                upcomingBox.innerHTML = [['pongal', '🌾', 'Pongal'], ['ugadi', '🌿', 'Ugadi'], ['onam', '🌼', 'Onam'], ['diwali', '🪔', 'Diwali']].map(function (f) {
-                    return '<button type="button" class="fest" data-event="' + f[0] + '" aria-pressed="false"><span class="f-emoji" aria-hidden="true">' + f[1] + '</span><span class="f-name">' + f[2] + '</span></button>';
-                }).join('');
-                document.getElementById('calendar').classList.add('hidden');
+            var DESIGNS = window.SV_DESIGNS;
+            var spotlightBox = document.getElementById('spotlight');
+            var calendarBox = document.getElementById('festivalCalendar');
+            var designSwitch = document.getElementById('designSwitch');
+            // Without dates left in the list, fall back to four favourites without dates
+            var featured = soon.length ? soon : [['diwali', '🪔', 'Diwali'], ['pongal', '🌾', 'Pongal'], ['ugadi', '🌿', 'Ugadi'], ['onam', '🌼', 'Onam']].map(function (f) { return { event: f[0], emoji: f[1], label: f[2], days: null }; });
+            var hero = featured[0];
+            upcomingBox.innerHTML = featured.slice(1, 4).map(function (item) {
+                return '<button type="button" class="fest" data-event="' + item.event + '" aria-pressed="false"><span class="f-emoji" aria-hidden="true">' + item.emoji + '</span><span class="f-name">' + esc(item.label) + '</span>' + (item.days === null ? '' : '<span class="f-when">' + whenText(item) + ' · ' + dateText(item) + '</span>') + '</button>';
+            }).join('');
+            if (!soon.length) {
+                document.getElementById('pickLabel').textContent = 'More festivals';
                 document.querySelector('.top nav a[href="#calendar"]').classList.add('hidden');
+                document.getElementById('calendar').classList.add('hidden');
             }
-            var sampleEvent = soon.length ? soon[0].event : 'diwali';
+            var sampleEvent = hero.event;
+
+            // The festival heading without a name, in the chosen language
+            function festivalGreeting(item) {
+                var lang = langField.value;
+                if (lang !== 'en') { var local = I18N.greeting(lang, item.event, ''); if (local) { return local.replace(/[,،]?\s*!$/, '!'); } }
+                return item.event === 'christmas' ? 'Merry Christmas!' : item.event === 'eid' ? 'Eid Mubarak!' : 'Happy ' + item.label + '!';
+            }
+            function homeDesign() { var id = (typeof state !== 'undefined' && state.cardDesign) || DESIGNS.stored(); return id === 'simple' ? 'festive' : id; }
+            function lookStyle(look) { return 'background:' + look.background + ';color:' + look.text + ';--s-title:' + look.title + ';--s-line:' + look.line; }
+            function swatches(eventType) {
+                return DESIGNS.list.filter(function (d) { return d.id !== 'simple'; }).map(function (d) {
+                    return '<button type="button" class="swatch" data-design="' + d.id + '" aria-pressed="' + (d.id === homeDesign()) + '"><i style="background:' + DESIGNS.look(eventType, d.id).swatch + '"></i>' + d.name + '</button>';
+                }).join('');
+            }
+            // The first screen leads with the next festival, drawn in its own card design
+            function renderHome() {
+                var design = homeDesign(), lang = langField.value, indic = lang !== 'en' ? ' indic' : '';
+                var look = DESIGNS.look(hero.event, design);
+                var when = hero.days === null ? 'Festival favourite' : (hero.days === 0 ? 'Today' : hero.days === 1 ? 'Tomorrow' : 'Next up · in ' + hero.days + ' days') + ' · ' + dateText(hero);
+                spotlightBox.className = 'spot ' + look.classes;
+                spotlightBox.setAttribute('style', lookStyle(look));
+                spotlightBox.innerHTML = look.ornaments +
+                    '<p class="spot-when">' + when + '</p>' +
+                    '<div class="spot-emoji" aria-hidden="true">' + hero.emoji + '</div>' +
+                    '<h2 class="spot-title' + indic + '"' + (indic ? ' lang="' + lang + '"' : '') + '>' + esc(festivalGreeting(hero)) + '</h2>' +
+                    '<p class="spot-sub">Add a name and your ' + esc(hero.label) + ' card is ready to send, with wishes in ' + I18N.langs[lang].name + '.</p>' +
+                    '<button type="button" class="spot-cta" data-event="' + hero.event + '">Make a ' + esc(hero.label) + ' card <span aria-hidden="true">→</span></button>' +
+                    '<div class="spot-designs" role="group" aria-label="Card design"><span>Design</span>' + swatches(hero.event) + '</div>';
+                designSwitch.innerHTML = '<span>Show designs in</span>' + swatches(hero.event);
+                calendarBox.innerHTML = soon.map(function (item) {
+                    var tile = DESIGNS.look(item.event, design);
+                    return '<a class="cal-item ' + tile.classes + '" style="' + lookStyle(tile) + '" data-event="' + item.event + '" href="./?event=' + item.event + '#create">' + tile.ornaments +
+                        '<span class="c-emoji" aria-hidden="true">' + item.emoji + '</span><b' + (indic ? ' class="indic" lang="' + lang + '"' : '') + '>' + esc(festivalGreeting(item)) + '</b>' +
+                        '<span class="c-date">' + (indic ? esc(item.label) + ' · ' : '') + dateText(item, true) + ' · ' + whenText(item) + '</span></a>';
+                }).join('');
+            }
+            // Design buttons on the home screen and under the card stay in step
+            document.addEventListener('click', function (e) {
+                var swatch = e.target.closest('.swatch[data-design]');
+                if (!swatch) { return; }
+                setCardDesign(swatch.dataset.design);
+                track('design_selected', swatch.dataset.design);
+                if (cardMade()) { renderCard(); } else { showSample(); }
+            });
+            document.addEventListener('sv:designchange', renderHome);
 
             // Before the first card is made, the preview shows a sample in the chosen language and occasion
             var sampleCache = {};
@@ -829,6 +881,7 @@
                 document.querySelectorAll('.lang-chip').forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.lang === lang)); });
                 if (remember) { try { localStorage.setItem('soulvest_card_lang_v1', lang); } catch (e) {} }
                 // A card that used our wishes is rewritten in the new language; the sender's own words are kept
+                renderHome();
                 if (cardMade()) { refreshCardLanguage(); } else { showSample(); }
             }
             document.querySelectorAll('.lang-chip').forEach(function (chip) {
@@ -854,18 +907,18 @@
             });
             document.getElementById('eventGallery').addEventListener('click', function () { setTimeout(sync, 0); });
 
-            document.querySelectorAll('.chip[data-event], .fest[data-event], .cal-item[data-event]').forEach(function (chip) {
-                chip.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    var value = chip.dataset.event;
-                    select.value = value;
-                    updateHobbies();
-                    sync();
-                    track('occasion_selected', value);
-                    document.getElementById('create').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    var field = document.getElementById(value === 'custom' ? 'customEventName' : 'recipientName');
-                    setTimeout(function () { field.focus({ preventScroll: true }); }, 450);
-                });
+            document.addEventListener('click', function (e) {
+                var chip = e.target.closest('.chip[data-event], .fest[data-event], .cal-item[data-event], .spot-cta[data-event]');
+                if (!chip) { return; }
+                e.preventDefault();
+                var value = chip.dataset.event;
+                select.value = value;
+                updateHobbies();
+                sync();
+                track('occasion_selected', value);
+                document.getElementById('create').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                var field = document.getElementById(value === 'custom' ? 'customEventName' : 'recipientName');
+                setTimeout(function () { field.focus({ preventScroll: true }); }, 450);
             });
 
             var styleField = document.getElementById('designPreference');
