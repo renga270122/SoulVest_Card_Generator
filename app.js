@@ -154,6 +154,7 @@ function renderLayoutPicker() {
     picker.innerHTML = '<b>Layout</b>' + CARD_LAYOUTS.map(layout =>
         `<button type="button" data-layout="${layout.id}" aria-pressed="${layout.id === state.cardLayout}">${layout.label}</button>`
     ).join('');
+    if (window.SV_UI) window.SV_UI.translate(picker);
     renderDesignPicker();
 }
 
@@ -214,6 +215,7 @@ function renderDesignPicker() {
     picker.innerHTML = '<b>Design</b>' + window.SV_DESIGNS.list.map(design =>
         `<button type="button" data-design="${design.id}" aria-pressed="${design.id === effective}">${design.label}</button>`
     ).join('');
+    if (window.SV_UI) window.SV_UI.translate(picker);
 }
 
 const CARD_LANGUAGE_KEY = 'soulvest_card_lang_v1';
@@ -1019,6 +1021,7 @@ function updateHobbies() {
         label.innerHTML = `<input type="checkbox" value="${hobby}" onchange="updateSelectedHobbies()"><span>${hobby}</span>`;
         container.appendChild(label);
     });
+    if (window.SV_UI) window.SV_UI.translate(container);
 
     saveDraft();
 }
@@ -1052,7 +1055,7 @@ function handlePhotoUpload() {
 function startSpeechToText() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-        alert('Speech recognition not supported');
+        alert(window.SV_UI ? window.SV_UI.text('Speech recognition not supported') : 'Speech recognition not supported');
         return;
     }
     
@@ -1852,6 +1855,7 @@ function renderCard() {
     if (sampleGallery) {
         sampleGallery.style.display = 'none';
     }
+    if (window.SV_UI) window.SV_UI.translate(cardPreview);
 }
 
 function getEventDisplayName() {
@@ -2201,7 +2205,7 @@ async function downloadPDF() {
 function showMessage(msg, type) {
     const alertEl = document.getElementById('messageAlert');
     alertEl.className = type === 'error' ? 'error-message' : (type === 'success' ? 'success-message' : 'loading');
-    alertEl.textContent = msg;
+    alertEl.textContent = window.SV_UI ? window.SV_UI.text(msg) : msg;
     
     if (type !== 'loading') {
         setTimeout(() => {

@@ -771,6 +771,7 @@
     </footer>
 
     <script src="lang.js"></script>
+    <script src="ui.js"></script>
     <script src="designs.js"></script>
     <script src="app.js"></script>
     <script>
@@ -791,8 +792,9 @@
             // Festivals coming up: four in the first screen, the full list in the calendar section
             var soon = I18N.upcoming(new Date());
             var esc = function (text) { return String(text).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-            var whenText = function (item) { return item.days === 0 ? 'Today' : item.days === 1 ? 'Tomorrow' : 'In ' + item.days + ' days'; };
-            var dateText = function (item, withYear) { return (item.approx ? '≈ ' : '') + item.when.toLocaleDateString('en-IN', withYear ? { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); };
+            var whenText = function (item) { return item.days === 0 ? SV_UI.text('Today') : item.days === 1 ? SV_UI.text('Tomorrow') : SV_UI.format('In {days} days', { days: item.days }); };
+            var dateText = function (item, withYear) { return (item.approx ? '≈ ' : '') + item.when.toLocaleDateString(SV_UI.locale(), withYear ? { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); };
+            var localLabel = function (item) { var lang = langField.value; return (lang !== 'en' && I18N.names[lang] && I18N.names[lang][item.event]) || item.label; };
             var upcomingBox = document.getElementById('upcomingFestivals');
             var DESIGNS = window.SV_DESIGNS;
             var spotlightBox = document.getElementById('spotlight');
@@ -801,9 +803,11 @@
             // Without dates left in the list, fall back to four favourites without dates
             var featured = soon.length ? soon : [['diwali', '🪔', 'Diwali'], ['pongal', '🌾', 'Pongal'], ['ugadi', '🌿', 'Ugadi'], ['onam', '🌼', 'Onam']].map(function (f) { return { event: f[0], emoji: f[1], label: f[2], days: null }; });
             var hero = featured[0];
-            upcomingBox.innerHTML = featured.slice(1, 4).map(function (item) {
-                return '<button type="button" class="fest" data-event="' + item.event + '" aria-pressed="false"><span class="f-emoji" aria-hidden="true">' + item.emoji + '</span><span class="f-name">' + esc(item.label) + '</span>' + (item.days === null ? '' : '<span class="f-when">' + whenText(item) + ' · ' + dateText(item) + '</span>') + '</button>';
-            }).join('');
+            function renderUpcoming() {
+                upcomingBox.innerHTML = featured.slice(1, 4).map(function (item) {
+                    return '<button type="button" class="fest" data-event="' + item.event + '" aria-pressed="false"><span class="f-emoji" aria-hidden="true">' + item.emoji + '</span><span class="f-name">' + esc(localLabel(item)) + '</span>' + (item.days === null ? '' : '<span class="f-when">' + whenText(item) + ' · ' + dateText(item) + '</span>') + '</button>';
+                }).join('');
+            }
             if (!soon.length) {
                 document.getElementById('pickLabel').textContent = 'More festivals';
                 document.querySelector('.top nav a[href="#calendar"]').classList.add('hidden');
@@ -826,24 +830,25 @@
             }
             // The first screen leads with the next festival, drawn in its own card design
             function renderHome() {
+                renderUpcoming();
                 var design = homeDesign(), lang = langField.value, indic = lang !== 'en' ? ' indic' : '';
                 var look = DESIGNS.look(hero.event, design);
-                var when = hero.days === null ? 'Festival favourite' : (hero.days === 0 ? 'Today' : hero.days === 1 ? 'Tomorrow' : 'Next up · in ' + hero.days + ' days') + ' · ' + dateText(hero);
+                var when = hero.days === null ? SV_UI.text('Festival favourite') : (hero.days === 0 ? SV_UI.text('Today') : hero.days === 1 ? SV_UI.text('Tomorrow') : SV_UI.format('Next up · in {days} days', { days: hero.days })) + ' · ' + dateText(hero);
                 spotlightBox.className = 'spot ' + look.classes;
                 spotlightBox.setAttribute('style', lookStyle(look));
                 spotlightBox.innerHTML = look.ornaments +
                     '<p class="spot-when">' + when + '</p>' +
                     '<div class="spot-emoji" aria-hidden="true">' + hero.emoji + '</div>' +
                     '<h2 class="spot-title' + indic + '"' + (indic ? ' lang="' + lang + '"' : '') + '>' + esc(festivalGreeting(hero)) + '</h2>' +
-                    '<p class="spot-sub">Add a name and your ' + esc(hero.label) + ' card is ready to send, with wishes in ' + I18N.langs[lang].name + '.</p>' +
-                    '<button type="button" class="spot-cta" data-event="' + hero.event + '">Make a ' + esc(hero.label) + ' card <span aria-hidden="true">→</span></button>' +
+                    '<p class="spot-sub">' + esc(SV_UI.format('Add a name and your {festival} card is ready to send, with wishes in {language}.', { festival: localLabel(hero), language: I18N.langs[lang].label })) + '</p>' +
+                    '<button type="button" class="spot-cta" data-event="' + hero.event + '">' + esc(SV_UI.format('Make a {festival} card', { festival: localLabel(hero) })) + ' <span aria-hidden="true">→</span></button>' +
                     '<div class="spot-designs" role="group" aria-label="Card design"><span>Design</span>' + swatches(hero.event) + '</div>';
                 designSwitch.innerHTML = '<span>Show designs in</span>' + swatches(hero.event);
                 calendarBox.innerHTML = soon.map(function (item) {
                     var tile = DESIGNS.look(item.event, design);
                     return '<a class="cal-item ' + tile.classes + '" style="' + lookStyle(tile) + '" data-event="' + item.event + '" href="./?event=' + item.event + '#create">' + tile.ornaments +
                         '<span class="c-emoji" aria-hidden="true">' + item.emoji + '</span><b' + (indic ? ' class="indic" lang="' + lang + '"' : '') + '>' + esc(festivalGreeting(item)) + '</b>' +
-                        '<span class="c-date">' + (indic ? esc(item.label) + ' · ' : '') + dateText(item, true) + ' · ' + whenText(item) + '</span></a>';
+                        '<span class="c-date">' + (indic ? esc(localLabel(item)) + ' · ' : '') + dateText(item, true) + ' · ' + whenText(item) + '</span></a>';
                 }).join('');
             }
             // Design buttons on the home screen and under the card stay in step
@@ -880,6 +885,8 @@
                 langField.value = lang;
                 document.querySelectorAll('.lang-chip').forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.lang === lang)); });
                 if (remember) { try { localStorage.setItem('soulvest_card_lang_v1', lang); } catch (e) {} }
+                // Translate the interface as well as the card; personal text is never rewritten.
+                SV_UI.apply(lang);
                 // A card that used our wishes is rewritten in the new language; the sender's own words are kept
                 renderHome();
                 if (cardMade()) { refreshCardLanguage(); } else { showSample(); }
