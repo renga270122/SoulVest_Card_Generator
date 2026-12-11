@@ -1381,6 +1381,15 @@ function renderCard() {
     } else {
         designTheme = parseDesignPreference(state.designPreference);
     }
+    // A style the sender picked on purpose wins over the automatic theme
+    const chosenStyle = (state.designPreference || '').trim() ? parseDesignPreference(state.designPreference) : null;
+    if (chosenStyle && chosenStyle.tagline !== 'Special & Memorable') {
+        designTheme = {
+            gradient: chosenStyle.gradient,
+            emoji: (eventTheme && eventTheme.emoji) || chosenStyle.emoji,
+            tagline: chosenStyle.tagline
+        };
+    }
     const cardPreview = document.getElementById('cardPreview');
     cardPreview.style.background = designTheme.gradient;
     const themePalette = getThemeTextPalette(designTheme.gradient);
@@ -1442,7 +1451,7 @@ function renderCard() {
         </div>
         <div class="card-footer" style="color: ${themePalette.mutedTextColor}; opacity: 1;">
             <p style="color: ${themePalette.textColor};">${designTheme.tagline}</p>
-            <p style="margin-top: 10px; font-size: 0.9em; font-style: italic; opacity: 0.9; color: ${themePalette.mutedTextColor};">💖 Made with love using Soulvest Card</p>
+            <p style="margin-top: 10px; font-size: 0.9em; font-style: italic; opacity: 0.9; color: ${themePalette.mutedTextColor};">💖 Made with love at card.soulvest.ai</p>
         </div>
     `;
     
@@ -1778,15 +1787,20 @@ async function downloadPDF() {
             allowTaint: true,
             imageTimeout: 0
         });
-        if (!window.jsPDF) {
+        if (!(window.jspdf && window.jspdf.jsPDF) && !window.jsPDF) {
             const script = document.createElement('script');
             script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
             document.head.appendChild(script);
             await new Promise(resolve => script.onload = resolve);
         }
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const JsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        const pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         const imgData = canvas.toDataURL('image/png');
-        pdf.addImage(imgData, 'PNG', 10, 10, 190, 277);
+        // Fit the card on the page without stretching it
+        const fit = Math.min(190 / canvas.width, 277 / canvas.height);
+        const pdfWidth = canvas.width * fit;
+        const pdfHeight = canvas.height * fit;
+        pdf.addImage(imgData, 'PNG', (210 - pdfWidth) / 2, 10, pdfWidth, pdfHeight, undefined, 'FAST');
         pdf.save(`${state.recipientName}_card.pdf`);
         showMessage('Downloaded PDF! (High Quality)', 'success');
     } catch (error) {
@@ -1832,7 +1846,7 @@ function showSharingAndGallery() {
 function shareOnFacebook() {
     const eventName = getEventDisplayName();
     const text = `Check out this beautiful ${eventName} card I created for ${state.recipientName}! Created with SoulVest Card Generator 💖`;
-    const url = `https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(text)}&hashtag=%23SoulVest`;
+    const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://card.soulvest.ai/?utm_source=facebook&utm_medium=share')}&quote=${encodeURIComponent(text)}&hashtag=%23SoulVest`;
     window.open(url, 'facebook-share', 'width=600,height=400');
     // GA4 Event: Card Shared
     if (typeof gtag === 'function') {
@@ -1846,7 +1860,7 @@ function shareOnFacebook() {
 
 function shareOnInstagram() {
     const eventName = getEventDisplayName();
-    const text = `Created a personalized ${eventName} card for ${state.recipientName}! 🎉✨ Made with love using SoulVest Card Generator 💖\n\nDownload the card and share it on Instagram!\n\n#SoulVest #PersonalizedCards #${getEventTag()} #SpreadLove #GiftIdeas`;
+    const text = `Created a personalized ${eventName} card for ${state.recipientName}! 🎉✨ Made with love using SoulVest Card Generator 💖\n\nDownload the card and share it on Instagram!\n\n#SoulVest #PersonalizedCards #${getEventTag()} #SpreadLove #GiftIdeas\n\nMake yours free at card.soulvest.ai`;
     alert('📱 Instagram Sharing:\n\n1. Download your card as PNG\n2. Open Instagram app\n3. Create a new post\n4. Upload the downloaded card image\n5. Copy this caption:\n\n' + text);
     // Automatically copy to clipboard
     navigator.clipboard.writeText(text).then(() => {
@@ -1866,7 +1880,7 @@ function shareOnInstagram() {
 
 function shareOnWhatsApp() {
     const eventName = getEventDisplayName();
-    const text = `Hi! 👋 I created a beautiful personalized ${eventName} card for ${state.recipientName}! 🎉 Check it out - made with SoulVest Card Generator! 💖`;
+    const text = `Hi! 👋 I created a beautiful personalized ${eventName} card for ${state.recipientName}! 🎉 Check it out - made with SoulVest Card Generator! 💖\n\nMake your own free card: https://card.soulvest.ai/?utm_source=whatsapp&utm_medium=share`;
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
     // GA4 Event: Card Shared
@@ -1882,7 +1896,7 @@ function shareOnWhatsApp() {
 function shareViaEmail() {
     const eventName = getEventDisplayName();
     const subject = `Beautiful ${eventName} Card for ${state.recipientName}`;
-    const body = `Hi!\n\nI created a personalized ${eventName} card for ${state.recipientName} using SoulVest Card Generator!\n\nMessage: ${state.generatedMessage || state.userMessage}\n\nDownload your card as PNG or PDF!\n\nMade with 💖\nSoulVest Card Generator`;
+    const body = `Hi!\n\nI created a personalized ${eventName} card for ${state.recipientName} using SoulVest Card Generator!\n\nMessage: ${state.generatedMessage || state.userMessage}\n\nDownload your card as PNG or PDF!\n\nMade with 💖\nSoulVest Card Generator\nMake your own free card: https://card.soulvest.ai/?utm_source=email&utm_medium=share`;
     const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = url;
     // GA4 Event: Card Shared
@@ -1898,7 +1912,7 @@ function shareViaEmail() {
 function shareOnLinkedIn() {
     const eventName = getEventDisplayName();
     const text = `Excited to share that I just created a personalized ${eventName} card using SoulVest Card Generator! 🎉 It's amazing how personalized digital greetings can bring people closer. Check it out! 💖 #PersonalizedCards #GiftCards`;
-    const url = `https://www.linkedin.com/sharing/share-offsite/?url=soulvest.com`;
+    const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://card.soulvest.ai/?utm_source=linkedin&utm_medium=share')}`;
     window.open(url, 'linkedin-share', 'width=600,height=400');
     // GA4 Event: Card Shared
     if (typeof gtag === 'function') {
