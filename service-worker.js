@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soulvest-card-v6';
+const CACHE_NAME = 'soulvest-card-v7';
 const urlsToCache = [
   '/',
   '/index.html',

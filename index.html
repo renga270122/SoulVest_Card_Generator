@@ -829,7 +829,7 @@
                 document.querySelectorAll('.lang-chip').forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.lang === lang)); });
                 if (remember) { try { localStorage.setItem('soulvest_card_lang_v1', lang); } catch (e) {} }
                 // A card that used our wishes is rewritten in the new language; the sender's own words are kept
-                if (cardMade()) { if (!messageField.value.trim()) { generateCard(); } } else { showSample(); }
+                if (cardMade()) { refreshCardLanguage(); } else { showSample(); }
             }
             document.querySelectorAll('.lang-chip').forEach(function (chip) {
                 chip.addEventListener('click', function () { setLanguage(chip.dataset.lang, true); track('language_selected', chip.dataset.lang); });

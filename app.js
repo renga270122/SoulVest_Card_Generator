@@ -17,7 +17,8 @@ const state = {
     senderName: '',
     personalNote: '',
     cardLayout: 'letter',
-    autoPhoto: false
+    autoPhoto: false,
+    suggestedMessage: ''
 };
 
 // ---- Personal touches and card layouts ----
@@ -167,6 +168,31 @@ function pickLanguageMessage(lang) {
     const fresh = options.filter(option => option !== state.generatedMessage);
     const pool = fresh.length ? fresh : options;
     return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// Remember text written by the app separately from the sender's own words.
+function setSuggestedMessage(message) {
+    state.suggestedMessage = message;
+    state.generatedMessage = message;
+    state.userMessage = message;
+    const field = document.getElementById('userMessage');
+    if (field) field.value = message;
+}
+
+function refreshCardLanguage() {
+    const field = document.getElementById('userMessage');
+    const value = field?.value.trim() || '';
+    const isSuggestion = value && value === state.suggestedMessage;
+    hydrateStateFromForm();
+    if (!value || isSuggestion) {
+        const message = generateMessage();
+        if (isSuggestion) setSuggestedMessage(message);
+        else state.generatedMessage = message;
+    } else {
+        state.generatedMessage = applyToneToMessage(value, true);
+        showMessage('Your own words are kept as written. Clear Your message to use wishes in the selected language.', 'success');
+    }
+    renderCard();
 }
 
 // Card fonts for Indian scripts are fetched only when that language is used
@@ -1137,12 +1163,7 @@ async function generateAIMessage() {
         const data = await requestAIMessage(payload);
         const aiMessage = data.message;
 
-        state.generatedMessage = aiMessage;
-        state.userMessage = aiMessage;
-        const userMessageField = document.getElementById('userMessage');
-        if (userMessageField) {
-            userMessageField.value = aiMessage;
-        }
+        setSuggestedMessage(aiMessage);
 
         addMessageToHistory(aiMessage);
         saveDraft();
@@ -1510,12 +1531,7 @@ async function generateCard() {
                 // The message service writes in English only
                 if (getCardLanguage() !== 'en') throw new Error('Use built-in wishes for this language');
                 const aiMessage = await requestAIMessage(buildAIPayload());
-                state.generatedMessage = aiMessage.message;
-                state.userMessage = aiMessage.message;
-                const userMessageField = document.getElementById('userMessage');
-                if (userMessageField) {
-                    userMessageField.value = aiMessage.message;
-                }
+                setSuggestedMessage(aiMessage.message);
                 messageMode = `AI (${aiMessage.providerUsed})`;
             } catch (error) {
                 state.generatedMessage = generateMessage();
@@ -1835,8 +1851,7 @@ function generateAnotherMessage() {
     }
 
     const message = generateMessage();
-    state.generatedMessage = message;
-    document.getElementById('userMessage').value = message;
+    setSuggestedMessage(message);
     addMessageToHistory(message);
     renderCard();
     showMessage('New message suggestion generated!', 'success');
