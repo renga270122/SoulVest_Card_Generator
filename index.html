@@ -11,25 +11,25 @@
             gtag('config', 'G-75ZF3726F6');
         </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Greeting Card Maker Online – No Signup | SoulVest</title>
+    <title>Festival Greeting Cards in Tamil, Kannada, Hindi, Telugu &amp; Malayalam – Free | SoulVest</title>
     
     <!-- PWA Meta Tags -->
-    <meta name="description" content="Make a personalised greeting card in under a minute. Free, no signup. Birthday, anniversary, wedding and festival cards with the message written for you. Download as PNG or PDF.">
+    <meta name="description" content="Free greeting card maker for Indian festivals. Pongal, Ugadi, Onam, Diwali and more, with wishes written in Tamil, Kannada, Hindi, Telugu, Malayalam or English. No signup. Send on WhatsApp in a minute.">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="keywords" content="online greeting card generator, free greeting card maker, personalized greeting cards, birthday card generator, anniversary card maker, digital greeting cards">
+    <meta name="keywords" content="festival greeting card maker, Tamil greeting card, Kannada greeting card, Hindi greeting card, Telugu greeting card, Malayalam greeting card, Pongal wishes card, Ugadi wishes card, Onam wishes card, Diwali card maker, free greeting card maker">
     <link rel="canonical" href="https://card.soulvest.ai/">
     <link rel="alternate" hreflang="en" href="https://card.soulvest.ai/">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SoulVest">
-    <meta property="og:title" content="Free Greeting Card Maker – No Signup | SoulVest">
-    <meta property="og:description" content="Create personalized greeting cards online for all special events. Free, fast, and downloadable as PNG or PDF.">
+    <meta property="og:title" content="Festival wishes in your own language – Free card maker | SoulVest">
+    <meta property="og:description" content="Make a festival greeting card in Tamil, Kannada, Hindi, Telugu, Malayalam or English. Free, no signup, ready for WhatsApp.">
     <meta property="og:url" content="https://card.soulvest.ai/">
     <meta property="og:image" content="https://card.soulvest.ai/icon-512.png">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Free Greeting Card Maker – No Signup | SoulVest">
-    <meta name="twitter:description" content="Create personalized greeting cards online for birthdays, anniversaries, festivals, and more.">
+    <meta name="twitter:title" content="Festival wishes in your own language – Free card maker | SoulVest">
+    <meta name="twitter:description" content="Make a festival greeting card in Tamil, Kannada, Hindi, Telugu, Malayalam or English. Free, no signup.">
     <meta name="twitter:image" content="https://card.soulvest.ai/icon-512.png">
     <meta name="theme-color" content="#27173a">
     <meta name="mobile-web-app-capable" content="yes">
@@ -51,7 +51,8 @@
             "url": "https://card.soulvest.ai/",
             "applicationCategory": "DesignApplication",
             "operatingSystem": "Any",
-            "description": "Free online greeting card generator for birthdays, anniversaries, weddings, festivals, and custom events.",
+            "description": "Free greeting card maker for Indian festivals and family occasions, with wishes in Tamil, Kannada, Hindi, Telugu, Malayalam and English.",
+            "inLanguage": ["en", "ta", "kn", "hi", "te", "ml"],
             "offers": {
                 "@type": "Offer",
                 "price": "0",
@@ -65,6 +66,14 @@
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Which languages can I make cards in?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Tamil, Kannada, Hindi, Telugu, Malayalam and English. Pick the language and the greeting and wishes on the card are written in it."
+                    }
+                },
                 {
                     "@type": "Question",
                     "name": "Do I need internet to create cards?",
@@ -147,6 +156,31 @@
         .chip { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 11px 16px; font-weight: 700; font-size: .98rem; box-shadow: 0 4px 10px -8px rgba(39, 23, 58, .5); }
         .chip:hover { border-color: var(--coral); transform: translateY(-1px); }
         .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .lang-chips { margin-bottom: 22px; }
+        .lang-chip { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 1rem; line-height: 1.4; }
+        .lang-chip:hover { border-color: var(--plum); }
+        .lang-chip[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: #fff; }
+        .form-section .lang-chips { margin-bottom: 0; gap: 8px; }
+        .form-section .lang-chip { padding: 8px 13px; font-size: .95rem; }
+        .upcoming { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .fest { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: var(--white); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: 0 4px 10px -8px rgba(39, 23, 58, .5); }
+        .fest:hover { border-color: var(--coral); transform: translateY(-1px); }
+        .fest[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .fest .f-emoji { font-size: 1.5rem; line-height: 1.2; }
+        .fest .f-name { font-weight: 800; font-size: .98rem; }
+        .fest .f-when { font-weight: 600; font-size: .8rem; color: var(--coral-dark); }
+        .fest[aria-pressed="true"] .f-when { color: var(--marigold); }
+        .indic { font-family: 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Nirmala UI', system-ui, sans-serif; }
+        .sample.indic h3 { line-height: 1.45; } .sample.indic p { line-height: 1.7; }
+        .preview-card:not([lang="en"]) .card-header h2 { line-height: 1.5; font-size: 1.7em; }
+        .preview-card:not([lang="en"]) .card-message { line-height: 1.85; }
+        .cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .cal-item { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+        .cal-item:hover { border-color: var(--coral); }
+        .cal-item .c-emoji { font-size: 1.6rem; }
+        .cal-item b { display: block; font-size: .98rem; }
+        .cal-item span span { display: block; color: var(--muted); font-size: .84rem; }
+        .cal-note { margin-top: 16px; color: var(--muted); font-size: .9rem; }
         .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; color: var(--muted); font-weight: 600; font-size: .95rem; margin-top: 20px; }
         .trust li::before { content: "✓"; color: #1d8a4e; font-weight: 900; margin-right: 7px; }
         .stack { position: relative; height: 430px; }
@@ -273,6 +307,7 @@
             .content { grid-template-columns: 1fr; gap: 26px; }
             .preview-section { position: static; }
             .steps, .tiles { grid-template-columns: 1fr; }
+            .upcoming, .cal { grid-template-columns: 1fr 1fr; }
             .features { grid-template-columns: 1fr 1fr; }
             .section { padding: 48px 0; }
             .builder { padding: 40px 0 48px; }
@@ -285,6 +320,8 @@
             .cta { width: 100%; justify-content: center; }
             .preview-card { padding: 20px; min-height: 320px; }
             .card-header h2 { font-size: 1.5em; }
+            .preview-card:not([lang="en"]) .card-header h2 { font-size: 1.3em; }
+            .cal { grid-template-columns: 1fr; }
             .card-message { font-size: 1em; }
             .features { grid-template-columns: 1fr; }
             .export-buttons { grid-template-columns: 1fr; }
@@ -303,6 +340,7 @@
         <a class="logo" href="./" aria-label="SoulVest Cards home"><img src="icon-192-v2.png" width="40" height="40" alt="">SoulVest Cards</a>
         <nav aria-label="Main">
             <a href="#how">How it works</a>
+            <a href="#calendar">Festivals</a>
             <a href="#occasions">Occasions</a>
             <a href="#faq">FAQ</a>
             <a class="nav-cta" href="#create">Make a card</a>
@@ -312,31 +350,38 @@
     <main>
     <section class="wrap hero">
         <div>
-            <span class="eyebrow">Free · No signup · Ready in a minute</span>
-            <h1>Make a greeting card they'll <em>actually keep.</em></h1>
-            <p class="lead">Pick an occasion, add a name, and get a personalised card with the message already written. Download it or send it on WhatsApp.</p>
-            <p class="pick-label" id="pickLabel">What's the occasion?</p>
-            <div class="chips" role="group" aria-labelledby="pickLabel">
+            <span class="eyebrow">Free · No signup · 6 languages</span>
+            <h1>Festival wishes in <em>your own language.</em></h1>
+            <p class="lead">Make a greeting card for Pongal, Ugadi, Onam, Diwali and every Indian festival, with the wishes written in Tamil, Kannada, Hindi, Telugu, Malayalam or English. Ready for WhatsApp in a minute.</p>
+            <p class="pick-label" id="langLabel">Write my card in</p>
+            <div class="chips lang-chips" role="group" aria-labelledby="langLabel">
+                <button type="button" class="lang-chip" data-lang="en" aria-pressed="true">English</button>
+                <button type="button" class="lang-chip indic" data-lang="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+                <button type="button" class="lang-chip indic" data-lang="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+                <button type="button" class="lang-chip indic" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+                <button type="button" class="lang-chip indic" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+                <button type="button" class="lang-chip indic" data-lang="ml" lang="ml" aria-pressed="false">മലയാളം</button>
+            </div>
+            <p class="pick-label" id="pickLabel">Coming up next</p>
+            <div class="upcoming" id="upcomingFestivals" role="group" aria-labelledby="pickLabel"></div>
+            <div class="chips" role="group" aria-label="Other occasions">
                 <button type="button" class="chip" data-event="birthday" aria-pressed="false">🎂 Birthday</button>
                 <button type="button" class="chip" data-event="anniversary" aria-pressed="false">💑 Anniversary</button>
                 <button type="button" class="chip" data-event="wedding" aria-pressed="false">💍 Wedding</button>
-                <button type="button" class="chip" data-event="christmas" aria-pressed="false">🎄 Christmas</button>
-                <button type="button" class="chip" data-event="newyear" aria-pressed="false">🎆 New Year</button>
-                <button type="button" class="chip" data-event="diwali" aria-pressed="false">🪔 Diwali</button>
-                <button type="button" class="chip" data-event="graduation" aria-pressed="false">🎓 Graduation</button>
+                <button type="button" class="chip" data-event="housewarming" aria-pressed="false">🏠 Housewarming</button>
                 <button type="button" class="chip" data-event="custom" aria-pressed="false">✨ Something else</button>
             </div>
             <a class="cta" href="#create">Create your card <span aria-hidden="true">→</span></a>
             <ul class="trust">
                 <li>Free, as many cards as you like</li>
                 <li>No account needed</li>
-                <li>Download as PNG or PDF</li>
+                <li>Send on WhatsApp or download</li>
             </ul>
         </div>
         <div class="stack" aria-hidden="true">
-            <div class="sample s2"><h3>💑 Happy Anniversary Mom &amp; Dad!</h3><p>Thirty years of laughter, patience and love. Here's to the two of you.</p><small>Cherished Memories</small></div>
-            <div class="sample s1"><h3>🎂 Happy Birthday Priya!</h3><p>May your year be full of good books, long trips and all the cake you can manage.</p><small>Fun &amp; Festive</small></div>
-            <div class="sample s3"><h3>🏆 Congratulations Arjun!</h3><p>You earned every bit of this.</p></div>
+            <div class="sample s2 indic" lang="ta"><h3>🌾 இனிய பொங்கல் நல்வாழ்த்துகள், Priya!</h3><p>பொங்கும் பொங்கல் போல உங்கள் வாழ்வில் மகிழ்ச்சியும் வளமும் பொங்கட்டும்.</p><small>அன்புடன்</small></div>
+            <div class="sample s1 indic" lang="kn"><h3>🌿 ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು, Arjun!</h3><p>ಈ ಹೊಸ ವರ್ಷ ನಿಮಗೆ ಹೊಸ ಭರವಸೆ ಮತ್ತು ಹೊಸ ಹರುಷವನ್ನು ತರಲಿ.</p><small>ಪ್ರೀತಿಯಿಂದ</small></div>
+            <div class="sample s3 indic" lang="hi"><h3>🪔 दिवाली की हार्दिक शुभकामनाएँ, Meera!</h3><p>शुभ दीपावली!</p></div>
             <span class="stack-note">Sample cards</span>
         </div>
     </section>
@@ -345,12 +390,26 @@
         <div class="wrap">
             <div class="section-head">
                 <h2 id="createTitle">Create your card</h2>
-                <p>Two details are all you need. Everything else is optional.</p>
+                <p>Pick a language, an occasion and a name. Everything else is optional.</p>
             </div>
             <div class="content">
                 <div class="form-section">
                     <div class="form-group">
-                        <label for="eventType"><span class="step-num">1</span>Occasion</label>
+                        <label id="formLangLabel"><span class="step-num">1</span>Card language</label>
+                        <div class="chips lang-chips" role="group" aria-labelledby="formLangLabel">
+                <button type="button" class="lang-chip" data-lang="en" aria-pressed="true">English</button>
+                <button type="button" class="lang-chip indic" data-lang="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+                <button type="button" class="lang-chip indic" data-lang="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+                <button type="button" class="lang-chip indic" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+                <button type="button" class="lang-chip indic" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+                <button type="button" class="lang-chip indic" data-lang="ml" lang="ml" aria-pressed="false">മലയാളം</button>
+                        </div>
+                        <input type="hidden" id="cardLanguage" value="en">
+                        <span class="hint">The greeting and wishes on the card are written in this language.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventType"><span class="step-num">2</span>Occasion</label>
                         <select id="eventType" onchange="updateHobbies()">
                         <option value="">Choose an occasion…</option>
                         <option value="birthday">Birthday</option>
@@ -379,12 +438,16 @@
                         <option value="onam">Onam</option>
                         <option value="pongal">Pongal</option>
                         <option value="lohri">Lohri</option>
+                        <option value="sankranti">Makar Sankranti</option>
+                        <option value="ugadi">Ugadi</option>
+                        <option value="tamilnewyear">Tamil New Year</option>
+                        <option value="vishu">Vishu</option>
                         <option value="custom">Custom Event</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="recipientName"><span class="step-num">2</span>Who is it for?</label>
+                        <label for="recipientName"><span class="step-num">3</span>Who is it for?</label>
                         <input type="text" id="recipientName" placeholder="e.g. Priya" autocomplete="off">
                     </div>
 
@@ -409,7 +472,7 @@
 
                     <div class="form-group">
                         <label for="userMessage">Your message <span class="opt">(optional)</span></label>
-                        <textarea id="userMessage" placeholder="Leave this blank and we'll write one for you."></textarea>
+                        <textarea id="userMessage" placeholder="Leave this blank and we'll write one for you, in the language you picked."></textarea>
                         <button type="button" class="btn-secondary" onclick="startSpeechToText()">🎤 Speak Message</button>
                     </div>
 
@@ -510,6 +573,10 @@
                         <div class="event-badge" onclick="quickSelectEvent('onam', this)">🌼 Onam</div>
                         <div class="event-badge" onclick="quickSelectEvent('pongal', this)">🌾 Pongal</div>
                         <div class="event-badge" onclick="quickSelectEvent('lohri', this)">🔥 Lohri</div>
+                        <div class="event-badge" onclick="quickSelectEvent('sankranti', this)">🪁 Makar Sankranti</div>
+                        <div class="event-badge" onclick="quickSelectEvent('ugadi', this)">🌿 Ugadi</div>
+                        <div class="event-badge" onclick="quickSelectEvent('tamilnewyear', this)">🌸 Tamil New Year</div>
+                        <div class="event-badge" onclick="quickSelectEvent('vishu', this)">🌼 Vishu</div>
                         <div class="event-badge" onclick="quickSelectEvent('custom', this)">✨ Custom Event</div>
                         </div>
                     </div>
@@ -522,29 +589,46 @@
         <div class="wrap">
             <div class="section-head"><h2 id="howTitle">Three steps, about a minute.</h2></div>
             <ol class="steps">
-                <li><h3>Pick the occasion</h3><p>Birthdays, anniversaries, weddings, festivals, new jobs, exams and more. Or name your own.</p></li>
-                <li><h3>Add a name</h3><p>We write a message that fits. Add your own words, a photo or their interests if you want it more personal.</p></li>
+                <li><h3>Pick a language and a festival</h3><p>Tamil, Kannada, Hindi, Telugu, Malayalam or English. Then choose the festival or family occasion.</p></li>
+                <li><h3>Add a name</h3><p>We write the wishes in that language. Add your own words, a photo or their interests if you want it more personal.</p></li>
                 <li><h3>Download or send</h3><p>Save the card as a PNG or PDF, or send it straight to WhatsApp, Instagram, Facebook or email.</p></li>
             </ol>
         </div>
     </section>
 
-    <section class="section alt" id="occasions" aria-labelledby="occTitle">
+    <section class="section alt" id="calendar" aria-labelledby="calTitle">
+        <div class="wrap">
+            <div class="section-head">
+                <h2 id="calTitle">Never miss a festival.</h2>
+                <p>The festivals coming up, with their dates. Tap one to start its card.</p>
+            </div>
+            <div class="cal" id="festivalCalendar"></div>
+            <p class="cal-note">Dates marked ≈ depend on the moon sighting. Add this page to your home screen and it's one tap away at every festival.</p>
+        </div>
+    </section>
+
+    <section class="section" id="occasions" aria-labelledby="occTitle">
         <div class="wrap">
             <div class="section-head">
                 <h2 id="occTitle">A card for every occasion.</h2>
-                <p>27 occasions, from Diwali and Pongal to promotions and get-well wishes.</p>
+                <p>31 occasions, from Pongal and Ugadi to promotions and get-well wishes.</p>
             </div>
             <div class="tiles">
                 <a class="tile" href="./birthday-card-generator.html"><span class="emoji">🎂</span><h3>Birthday cards</h3><p>For friends, family, colleagues and milestone birthdays.</p><span class="go">Birthday card maker →</span></a>
                 <a class="tile" href="./anniversary-card-generator.html"><span class="emoji">💑</span><h3>Anniversary cards</h3><p>For your partner, your parents, or a couple you love.</p><span class="go">Anniversary card maker →</span></a>
-                <a class="tile" href="./festival-card-generator.html"><span class="emoji">🪔</span><h3>Festival cards</h3><p>Diwali, Holi, Eid, Christmas, Onam, Pongal, Lohri and more.</p><span class="go">Festival card maker →</span></a>
+                <a class="tile" href="./festival-card-generator.html"><span class="emoji">🪔</span><h3>Festival cards</h3><p>Pongal, Ugadi, Onam, Diwali, Vishu, Eid, Christmas and more, in six languages.</p><span class="go">Festival card maker →</span></a>
             </div>
             <div class="quick-links" aria-label="Start a card for a specific occasion">
                 <a href="./?event=christmas#create">🎄 Christmas</a>
                 <a href="./?event=newyear#create">🎆 New Year</a>
                 <a href="./?event=pongal#create">🌾 Pongal</a>
                 <a href="./?event=lohri#create">🔥 Lohri</a>
+                <a href="./?event=sankranti#create">🪁 Makar Sankranti</a>
+                <a href="./?event=ugadi#create">🌿 Ugadi</a>
+                <a href="./?event=tamilnewyear#create">🌸 Tamil New Year</a>
+                <a href="./?event=vishu#create">🌼 Vishu</a>
+                <a href="./?event=onam#create">🌼 Onam</a>
+                <a href="./?event=diwali#create">🪔 Diwali</a>
                 <a href="./?event=valentines#create">💘 Valentine's Day</a>
                 <a href="./?event=holi#create">🎨 Holi</a>
                 <a href="./?event=eid#create">🌙 Eid</a>
@@ -566,11 +650,11 @@
         </div>
     </section>
 
-    <section class="section" aria-labelledby="whyTitle">
+    <section class="section alt" aria-labelledby="whyTitle">
         <div class="wrap">
             <div class="section-head"><h2 id="whyTitle">Small touches that make it theirs.</h2></div>
             <div class="features">
-                <div class="feature"><h3>The message is written for you</h3><p>Stuck for words? Leave the message blank and get one that suits the occasion and their interests.</p></div>
+                <div class="feature"><h3>Wishes in your mother tongue</h3><p>Leave the message blank and the wishes are written for you in Tamil, Kannada, Hindi, Telugu, Malayalam or English, so parents and grandparents can read them too.</p></div>
                 <div class="feature"><h3>Their photo on the card</h3><p>Add a favourite photo. It is placed on the card in your browser and never uploaded.</p></div>
                 <div class="feature"><h3>Ready to print or post</h3><p>Download a sharp PNG for chats and social posts, or a PDF for printing.</p></div>
                 <div class="feature"><h3>Works without internet</h3><p>Once the page has loaded, you can keep making cards offline.</p></div>
@@ -578,9 +662,17 @@
         </div>
     </section>
 
-    <section class="section alt" id="faq" aria-labelledby="faqTitle">
+    <section class="section" id="faq" aria-labelledby="faqTitle">
         <div class="wrap faq-wrap">
             <div class="section-head"><h2 id="faqTitle">Questions, answered.</h2></div>
+            <div class="faq-item">
+                <div class="faq-question" role="button" tabindex="0" onclick="toggleFAQ(this)"><span>Which languages can I make cards in?</span></div>
+                <div class="faq-answer"><p>Tamil, Kannada, Hindi, Telugu, Malayalam and English. Pick the language and the greeting and wishes on the card are written in it. The name stays exactly as you type it.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" role="button" tabindex="0" onclick="toggleFAQ(this)"><span>Which festivals are covered?</span></div>
+                <div class="faq-answer"><p>Pongal, Makar Sankranti, Ugadi, Tamil New Year, Vishu, Onam, Diwali, Navratri, Dussehra, Ganesh Chaturthi, Janmashtami, Raksha Bandhan, Holi, Lohri, Eid, Christmas and New Year, plus birthdays, weddings, housewarmings and other family occasions.</p></div>
+            </div>
             <div class="faq-item">
                 <div class="faq-question" role="button" tabindex="0" onclick="toggleFAQ(this)"><span>Is it really free?</span></div>
                 <div class="faq-answer"><p>Yes. Making, downloading and sharing cards is completely free, with no signup and no limit on how many you create.</p></div>
@@ -591,7 +683,7 @@
             </div>
             <div class="faq-item">
                 <div class="faq-question" role="button" tabindex="0" onclick="toggleFAQ(this)"><span>Can I write my own message?</span></div>
-                <div class="faq-answer"><p>Yes. Type it in the "Your message" box, or use the microphone button to speak it. Leave the box empty and a message is written for you.</p></div>
+                <div class="faq-answer"><p>Yes. Type it in the "Your message" box in any language, or use the microphone button to speak it. Leave the box empty and a message is written for you.</p></div>
             </div>
             <div class="faq-item">
                 <div class="faq-question" role="button" tabindex="0" onclick="toggleFAQ(this)"><span>Can I create custom event greeting cards?</span></div>
@@ -614,7 +706,7 @@
 
     <section class="closing">
         <div class="wrap">
-            <h2>Someone's day is about to get better.</h2>
+            <h2>Wishes mean more in your own language.</h2>
             <p>It takes a minute, and it's free.</p>
             <a class="cta" href="#create">Create your card <span aria-hidden="true">→</span></a>
         </div>
@@ -633,6 +725,7 @@
         </div>
     </footer>
 
+    <script src="lang.js"></script>
     <script src="app.js"></script>
     <script>
         // Homepage behaviour: occasion shortcuts, style chips, and showing the finished card
@@ -641,19 +734,91 @@
             var customGroup = document.getElementById('customEventGroup');
             var track = function (name, label) { if (typeof gtag === 'function') { gtag('event', name, { event_category: 'engagement', event_label: label }); } };
 
+            var langField = document.getElementById('cardLanguage');
+            var nameField = document.getElementById('recipientName');
+            var messageField = document.getElementById('userMessage');
+            var sampleNote = document.getElementById('sampleCardsGallery');
+            var exportButtons = document.getElementById('exportButtons');
+            var I18N = window.SV_I18N;
+            var cardMade = function () { return !exportButtons.classList.contains('hidden'); };
+
+            // Festivals coming up: four in the first screen, the full list in the calendar section
+            var soon = I18N.upcoming(new Date());
+            var esc = function (text) { return String(text).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+            var whenText = function (item) { return item.days === 0 ? 'Today' : item.days === 1 ? 'Tomorrow' : 'In ' + item.days + ' days'; };
+            var dateText = function (item, withYear) { return (item.approx ? '≈ ' : '') + item.when.toLocaleDateString('en-IN', withYear ? { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); };
+            var upcomingBox = document.getElementById('upcomingFestivals');
+            if (soon.length) {
+                upcomingBox.innerHTML = soon.slice(0, 4).map(function (item) {
+                    return '<button type="button" class="fest" data-event="' + item.event + '" aria-pressed="false"><span class="f-emoji" aria-hidden="true">' + item.emoji + '</span><span class="f-name">' + esc(item.label) + '</span><span class="f-when">' + whenText(item) + ' · ' + dateText(item) + '</span></button>';
+                }).join('');
+                document.getElementById('festivalCalendar').innerHTML = soon.map(function (item) {
+                    return '<a class="cal-item" data-event="' + item.event + '" href="./?event=' + item.event + '#create"><span class="c-emoji" aria-hidden="true">' + item.emoji + '</span><span><b>' + esc(item.label) + '</b><span>' + dateText(item, true) + ' · ' + whenText(item).toLowerCase() + '</span></span></a>';
+                }).join('');
+            } else {
+                // The date list has run out: fall back to festival shortcuts without dates
+                document.getElementById('pickLabel').textContent = 'Pick a festival';
+                upcomingBox.innerHTML = [['pongal', '🌾', 'Pongal'], ['ugadi', '🌿', 'Ugadi'], ['onam', '🌼', 'Onam'], ['diwali', '🪔', 'Diwali']].map(function (f) {
+                    return '<button type="button" class="fest" data-event="' + f[0] + '" aria-pressed="false"><span class="f-emoji" aria-hidden="true">' + f[1] + '</span><span class="f-name">' + f[2] + '</span></button>';
+                }).join('');
+                document.getElementById('calendar').classList.add('hidden');
+                document.querySelector('.top nav a[href="#calendar"]').classList.add('hidden');
+            }
+            var sampleEvent = soon.length ? soon[0].event : 'diwali';
+
+            // Before the first card is made, the preview shows a sample in the chosen language and occasion
+            var sampleCache = {};
+            function showSample() {
+                if (cardMade() || typeof state === 'undefined') { return; }
+                var value = select.value;
+                var eventType = value && value !== 'custom' && value !== 'award' ? value : sampleEvent;
+                var name = nameField.value.trim() || 'Priya';
+                var saved = { name: state.recipientName, eventType: state.eventType, message: state.generatedMessage, photo: state.photoData };
+                var key = langField.value + ':' + eventType;
+                state.eventType = eventType;
+                state.photoData = null;
+                if (!sampleCache[key]) { state.recipientName = '\u0001'; state.generatedMessage = ''; sampleCache[key] = generateMessage(); }
+                state.recipientName = name;
+                state.generatedMessage = sampleCache[key].split('\u0001').join(name);
+                renderCard();
+                state.recipientName = saved.name; state.eventType = saved.eventType; state.generatedMessage = saved.message; state.photoData = saved.photo;
+                sampleNote.style.display = '';
+            }
+
+            function setLanguage(lang, remember) {
+                if (!I18N.isLang(lang)) { lang = 'en'; }
+                langField.value = lang;
+                document.querySelectorAll('.lang-chip').forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.lang === lang)); });
+                if (remember) { try { localStorage.setItem('soulvest_card_lang_v1', lang); } catch (e) {} }
+                // A card that used our wishes is rewritten in the new language; the sender's own words are kept
+                if (cardMade()) { if (!messageField.value.trim()) { generateCard(); } } else { showSample(); }
+            }
+            document.querySelectorAll('.lang-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () { setLanguage(chip.dataset.lang, true); track('language_selected', chip.dataset.lang); });
+            });
+
             function sync() {
                 var value = select.value;
                 customGroup.classList.toggle('sv-off', !(value === 'custom' || value === 'award'));
-                document.querySelectorAll('.chip[data-event]').forEach(function (chip) {
+                document.querySelectorAll('[data-event][aria-pressed]').forEach(function (chip) {
                     chip.setAttribute('aria-pressed', String(chip.dataset.event === value));
                 });
+                showSample();
             }
             select.addEventListener('change', sync);
-            document.addEventListener('DOMContentLoaded', sync);
+            nameField.addEventListener('input', showSample);
+            document.addEventListener('DOMContentLoaded', function () {
+                var stored = null;
+                try { stored = localStorage.getItem('soulvest_card_lang_v1'); } catch (e) {}
+                var fromLink = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+                setLanguage(I18N.isLang(fromLink) ? fromLink : (stored || 'en'), I18N.isLang(fromLink));
+                sync();
+            });
             document.getElementById('eventGallery').addEventListener('click', function () { setTimeout(sync, 0); });
 
-            document.querySelectorAll('.chip[data-event]').forEach(function (chip) {
-                chip.addEventListener('click', function () {
+            document.querySelectorAll('.chip[data-event], .fest[data-event], .cal-item[data-event]').forEach(function (chip) {
+                chip.addEventListener('click', function (e) {
+                    e.preventDefault();
                     var value = chip.dataset.event;
                     select.value = value;
                     updateHobbies();
@@ -681,7 +846,6 @@
             });
 
             // On phones the card sits below the form, so bring it into view once it is ready
-            var exportButtons = document.getElementById('exportButtons');
             new MutationObserver(function () {
                 if (!exportButtons.classList.contains('hidden') && window.matchMedia('(max-width: 900px)').matches) {
                     document.querySelector('.preview-section').scrollIntoView({ behavior: 'smooth', block: 'start' });

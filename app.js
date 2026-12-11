@@ -16,6 +16,60 @@ const state = {
     isSpouse: false
 };
 
+const CARD_LANGUAGE_KEY = 'soulvest_card_lang_v1';
+
+// Language the card is written in: 'en', 'ta', 'kn', 'hi' or 'te'. Pages without the picker stay in English.
+function getCardLanguage() {
+    const value = document.getElementById('cardLanguage')?.value || 'en';
+    return (window.SV_I18N && window.SV_I18N.isLang(value)) ? value : 'en';
+}
+
+// Wishes in the chosen language, never repeating the one already on the card when there is a choice
+function pickLanguageMessage(lang) {
+    const options = window.SV_I18N.messageOptions(lang, state.eventType, state.recipientName);
+    const fresh = options.filter(option => option !== state.generatedMessage);
+    const pool = fresh.length ? fresh : options;
+    return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// Card fonts for Indian scripts are fetched only when that language is used
+const loadedCardFonts = new Set();
+function loadCardFont(fontName) {
+    if (!fontName || loadedCardFonts.has(fontName)) return;
+    loadedCardFonts.add(fontName);
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontName).replace(/%20/g, '+')}:wght@400;700&display=swap`;
+    document.head.appendChild(link);
+}
+
+// Wait for the card's font before turning the card into an image, so no letters go missing
+async function ensureCardFontReady() {
+    const lang = getCardLanguage();
+    if (lang === 'en' || !document.fonts || !window.SV_I18N) return;
+    const fontName = window.SV_I18N.langs[lang].font;
+    const text = document.getElementById('cardPreview')?.innerText || '';
+    try {
+        await Promise.race([
+            Promise.all([document.fonts.load(`400 16px '${fontName}'`, text), document.fonts.load(`700 16px '${fontName}'`, text)]),
+            new Promise(resolve => setTimeout(resolve, 4000))
+        ]);
+    } catch (error) {
+        // Offline or blocked: the device's own font is used instead
+    }
+}
+
+// Link back to the site that opens on the same occasion and language
+function buildShareUrl(source) {
+    const params = new URLSearchParams();
+    if (state.eventType && state.eventType !== 'custom' && state.eventType !== 'award') params.set('event', state.eventType);
+    const lang = getCardLanguage();
+    if (lang !== 'en') params.set('lang', lang);
+    params.set('utm_source', source);
+    params.set('utm_medium', 'share');
+    return `https://card.soulvest.ai/?${params.toString()}`;
+}
+
 const DRAFT_STORAGE_KEY = 'soulvest_card_draft_v1';
 const MESSAGE_HISTORY_KEY = 'soulvest_message_history_v1';
 const AI_ENDPOINT_STORAGE_KEY = 'soulvest_ai_base_url_v1';
@@ -180,6 +234,26 @@ const messageTemplates = {
         `{name}, may this Pongal bring sweet moments, new hopes, and joyful celebrations with loved ones.`,
         `Wishing you a bright and bountiful Pongal, {name}! ✨`
     ],
+    ugadi: [
+        `Happy Ugadi, {name}! 🌿 May the new year bring you fresh hopes, good health, and happy beginnings.`,
+        `{name}, wishing you and your family a joyful Ugadi. May the year ahead be as balanced and full as Ugadi pachadi!`,
+        `May this Ugadi open a year of peace, prosperity, and success for you, {name}! ✨`
+    ],
+    sankranti: [
+        `Happy Makar Sankranti, {name}! 🪁 May the sun bring warmth, good harvests, and new energy into your life.`,
+        `{name}, wishing you and your family a sweet and joyful Sankranti filled with kites, laughter, and togetherness.`,
+        `May this Makar Sankranti lift your hopes as high as the kites in the sky, {name}! ✨`
+    ],
+    tamilnewyear: [
+        `Happy Tamil New Year, {name}! 🌸 May Puthandu bring you health, happiness, and prosperity.`,
+        `{name}, wishing you and your family a bright and blessed Tamil New Year full of new beginnings.`,
+        `Puthandu Vazhthukal, {name}! May the year ahead be kind and joyful. ✨`
+    ],
+    vishu: [
+        `Happy Vishu, {name}! 🌼 May your Vishukkani bring a year of abundance and happiness.`,
+        `{name}, wishing you and your family a prosperous Vishu filled with light, joy, and togetherness.`,
+        `May this Vishu bring you peace, good health, and new beginnings, {name}! ✨`
+    ],
     lohri: [
         `Happy Lohri, {name}! 🔥 May this festival fill your life with warmth, joy, and blessings.`,
         `{name}, wishing you a vibrant Lohri full of celebration, music, and happiness!`,
@@ -222,12 +296,17 @@ const eventDisplayNames = {
     onam: 'Onam',
     pongal: 'Pongal',
     lohri: 'Lohri',
+    ugadi: 'Ugadi',
+    sankranti: 'Makar Sankranti',
+    tamilnewyear: 'Tamil New Year',
+    vishu: 'Vishu',
     custom: 'Special Event'
 };
 
 const festivalEvents = new Set([
     'diwali', 'holi', 'eid', 'christmas', 'newyear', 'navratri', 'dussehra',
-    'ganeshchaturthi', 'rakshabandhan', 'janmashtami', 'onam', 'pongal', 'lohri'
+    'ganeshchaturthi', 'rakshabandhan', 'janmashtami', 'onam', 'pongal', 'lohri',
+    'ugadi', 'sankranti', 'tamilnewyear', 'vishu'
 ]);
 
 const festivalWarmClosings = {
@@ -243,7 +322,11 @@ const festivalWarmClosings = {
     janmashtami: 'Warm wishes for peace and joy this Janmashtami! 🦚',
     onam: 'Warm wishes for a prosperous and joyful Onam! 🌼',
     pongal: 'Warm wishes for abundance and happiness this Pongal! 🌾',
-    lohri: 'Warm wishes for warmth and celebration this Lohri! 🔥'
+    lohri: 'Warm wishes for warmth and celebration this Lohri! 🔥',
+    ugadi: 'Warm wishes for a happy and prosperous Ugadi! 🌿',
+    sankranti: 'Warm wishes for a joyful Makar Sankranti! 🪁',
+    tamilnewyear: 'Warm wishes for a bright Tamil New Year! 🌸',
+    vishu: 'Warm wishes for a prosperous Vishu! 🌼'
 };
 
 const festivalImageTheme = {
@@ -259,7 +342,11 @@ const festivalImageTheme = {
     janmashtami: { emoji: '🦚', c1: '#4facfe', c2: '#00f2fe' },
     onam: { emoji: '🌼', c1: '#f6d365', c2: '#fda085' },
     pongal: { emoji: '🌾', c1: '#d4fc79', c2: '#96e6a1' },
-    lohri: { emoji: '🔥', c1: '#f46b45', c2: '#eea849' }
+    lohri: { emoji: '🔥', c1: '#f46b45', c2: '#eea849' },
+    ugadi: { emoji: '🌿', c1: '#56ab2f', c2: '#f9d423' },
+    sankranti: { emoji: '🪁', c1: '#ff8008', c2: '#ffc837' },
+    tamilnewyear: { emoji: '🌸', c1: '#c94b4b', c2: '#f7b733' },
+    vishu: { emoji: '🌼', c1: '#f7971e', c2: '#ffd200' }
 };
 
 // Hobby descriptors
@@ -350,7 +437,11 @@ const hobbyOptions = {
     janmashtami: ['Devotion', 'Bhajans', 'Fasting', 'Temple Visit', 'Family Gatherings', 'Festive Food', 'Photography', 'Celebration'],
     onam: ['Pookalam', 'Onam Sadhya', 'Boat Race', 'Family Gatherings', 'Traditional Wear', 'Photography', 'Cooking', 'Dance'],
     pongal: ['Harvest Celebration', 'Traditional Cooking', 'Family Time', 'Decoration', 'Travel', 'Cultural Events', 'Photography'],
-    lohri: ['Bonfire', 'Music', 'Dance', 'Festive Food', 'Family Gatherings', 'Celebration', 'Photography', 'Tradition']
+    lohri: ['Bonfire', 'Music', 'Dance', 'Festive Food', 'Family Gatherings', 'Celebration', 'Photography', 'Tradition'],
+    ugadi: ['Ugadi Pachadi', 'Family Gatherings', 'Rangoli', 'Temple Visit', 'Festive Food', 'New Clothes', 'Tradition', 'Photography'],
+    sankranti: ['Kite Flying', 'Ellu Bella', 'Rangoli', 'Family Gatherings', 'Festive Food', 'Harvest Celebration', 'Tradition', 'Photography'],
+    tamilnewyear: ['Kolam', 'Temple Visit', 'Family Gatherings', 'Festive Food', 'New Clothes', 'Tradition', 'Music', 'Photography'],
+    vishu: ['Vishukkani', 'Vishu Sadhya', 'Family Gatherings', 'Temple Visit', 'Tradition', 'Festive Food', 'Photography']
 };
 
 // Initialize
@@ -379,7 +470,8 @@ function applyEventPresetFromUrl() {
         'birthday', 'award', 'valentines', 'anniversary', 'wedding', 'graduation', 'newjob',
         'housewarming', 'promotion', 'retirement', 'babyshower', 'getwell', 'exam',
         'diwali', 'holi', 'eid', 'christmas', 'newyear', 'navratri', 'dussehra',
-        'ganeshchaturthi', 'rakshabandhan', 'janmashtami', 'onam', 'pongal', 'lohri', 'custom'
+        'ganeshchaturthi', 'rakshabandhan', 'janmashtami', 'onam', 'pongal', 'lohri',
+        'ugadi', 'sankranti', 'tamilnewyear', 'vishu', 'custom'
     ]);
 
     if (!allowedEvents.has(presetEvent)) {
@@ -730,6 +822,8 @@ function startSpeechToText() {
     }
     
     const recognition = new SpeechRecognition();
+    // Listen in the language the card is written in
+    recognition.lang = (window.SV_I18N && window.SV_I18N.langs[getCardLanguage()].speech) || 'en-IN';
     const button = event.target;
     button.classList.add('recording');
     button.textContent = '🎤 Listening...';
@@ -950,6 +1044,11 @@ async function generateAIImage() {
 }
 
 function generateMessage() {
+    const cardLanguage = getCardLanguage();
+    if (cardLanguage !== 'en') {
+        return pickLanguageMessage(cardLanguage);
+    }
+
     // For anniversary, select templates based on sender type
     let templateKey = state.eventType;
     if (state.eventType === 'anniversary' && !state.isSpouse) {
@@ -1252,6 +1351,8 @@ async function generateCard() {
         if (!state.userMessage) {
             showMessage('Generating message...', 'loading');
             try {
+                // The message service writes in English only
+                if (getCardLanguage() !== 'en') throw new Error('Use built-in wishes for this language');
                 const aiMessage = await requestAIMessage(buildAIPayload());
                 state.generatedMessage = aiMessage.message;
                 state.userMessage = aiMessage.message;
@@ -1354,6 +1455,10 @@ function renderCard() {
         onam: () => ({ gradient: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)', emoji: '🌼', tagline: 'Harvest & Happiness' }),
         pongal: () => ({ gradient: 'linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)', emoji: '🌾', tagline: 'Prosperity & Harvest' }),
         lohri: () => ({ gradient: 'linear-gradient(135deg, #f46b45 0%, #eea849 100%)', emoji: '🔥', tagline: 'Warmth & Celebration' }),
+        ugadi: () => ({ gradient: 'linear-gradient(135deg, #56ab2f 0%, #f9d423 100%)', emoji: '🌿', tagline: 'New Year, New Beginnings' }),
+        sankranti: () => ({ gradient: 'linear-gradient(135deg, #ff8008 0%, #ffc837 100%)', emoji: '🪁', tagline: 'Harvest & Sunshine' }),
+        tamilnewyear: () => ({ gradient: 'linear-gradient(135deg, #c94b4b 0%, #f7b733 100%)', emoji: '🌸', tagline: 'Puthandu Vazhthukal' }),
+        vishu: () => ({ gradient: 'linear-gradient(135deg, #f7971e 0%, #ffd200 100%)', emoji: '🌼', tagline: 'Abundance & Light' }),
         custom: () => ({ gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', emoji: state.customEventEmoji || '🎉', tagline: `${getEventDisplayName()} Celebration` })
     };
     // If hobby-based theme is enabled and a mapped hobby is selected, blend hobby and event theme
@@ -1436,10 +1541,27 @@ function renderCard() {
         onam: `Happy Onam ${state.recipientName}!`,
         pongal: `Happy Pongal ${state.recipientName}!`,
         lohri: `Happy Lohri ${state.recipientName}!`,
+        ugadi: `Happy Ugadi ${state.recipientName}!`,
+        sankranti: `Happy Makar Sankranti ${state.recipientName}!`,
+        tamilnewyear: `Happy Tamil New Year ${state.recipientName}!`,
+        vishu: `Happy Vishu ${state.recipientName}!`,
         custom: `Happy ${getEventDisplayName()} ${state.recipientName}!`
     };
     
     headerText = eventGreetings[state.eventType] || headerText;
+
+    const cardLanguage = getCardLanguage();
+    const languageInfo = cardLanguage !== 'en' ? window.SV_I18N.langs[cardLanguage] : null;
+    if (languageInfo) {
+        headerText = window.SV_I18N.greeting(cardLanguage, state.eventType, state.recipientName) || headerText;
+        designTheme = { ...designTheme, tagline: languageInfo.tagline };
+        loadCardFont(languageInfo.font);
+        cardPreview.style.fontFamily = `'${languageInfo.font}', system-ui, sans-serif`;
+        cardPreview.setAttribute('lang', cardLanguage);
+    } else {
+        cardPreview.style.fontFamily = '';
+        cardPreview.setAttribute('lang', 'en');
+    }
     
     cardPreview.innerHTML = `
         <div class="card-header" style="border-bottom-color: ${themePalette.borderColor};">
@@ -1475,6 +1597,8 @@ function getEventTag() {
 
 function applyToneToMessage(message) {
     if (!message) return message;
+    // The tone tweaks below add English phrases, so leave other languages untouched
+    if (getCardLanguage() !== 'en') return message.replace(/\s+/g, ' ').trim();
 
     const relationLabels = {
         friend: 'friend',
@@ -1761,6 +1885,7 @@ function getRelativeLuminance({ r, g, b }) {
 
 async function downloadPNG() {
     try {
+        await ensureCardFontReady();
         const canvas = await html2canvas(document.getElementById('cardPreview'), { 
             scale: 3,
             backgroundColor: null,
@@ -1780,6 +1905,7 @@ async function downloadPNG() {
 
 async function downloadPDF() {
     try {
+        await ensureCardFontReady();
         const canvas = await html2canvas(document.getElementById('cardPreview'), { 
             scale: 3,
             backgroundColor: null,
@@ -1880,7 +2006,7 @@ function shareOnInstagram() {
 
 function shareOnWhatsApp() {
     const eventName = getEventDisplayName();
-    const text = `Hi! 👋 I created a beautiful personalized ${eventName} card for ${state.recipientName}! 🎉 Check it out - made with SoulVest Card Generator! 💖\n\nMake your own free card: https://card.soulvest.ai/?utm_source=whatsapp&utm_medium=share`;
+    const text = `Hi! 👋 I created a beautiful personalized ${eventName} card for ${state.recipientName}! 🎉 Check it out - made with SoulVest Card Generator! 💖\n\nMake your own free card: ${buildShareUrl('whatsapp')}`;
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
     // GA4 Event: Card Shared
@@ -1896,7 +2022,7 @@ function shareOnWhatsApp() {
 function shareViaEmail() {
     const eventName = getEventDisplayName();
     const subject = `Beautiful ${eventName} Card for ${state.recipientName}`;
-    const body = `Hi!\n\nI created a personalized ${eventName} card for ${state.recipientName} using SoulVest Card Generator!\n\nMessage: ${state.generatedMessage || state.userMessage}\n\nDownload your card as PNG or PDF!\n\nMade with 💖\nSoulVest Card Generator\nMake your own free card: https://card.soulvest.ai/?utm_source=email&utm_medium=share`;
+    const body = `Hi!\n\nI created a personalized ${eventName} card for ${state.recipientName} using SoulVest Card Generator!\n\nMessage: ${state.generatedMessage || state.userMessage}\n\nDownload your card as PNG or PDF!\n\nMade with 💖\nSoulVest Card Generator\nMake your own free card: ${buildShareUrl('email')}`;
     const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = url;
     // GA4 Event: Card Shared
