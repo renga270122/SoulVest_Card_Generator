@@ -451,6 +451,12 @@
                         <input type="text" id="recipientName" placeholder="e.g. Priya" autocomplete="off">
                     </div>
 
+                    <div class="form-group">
+                        <label for="senderName">Your name <span class="opt">(optional)</span></label>
+                        <input type="text" id="senderName" placeholder="e.g. Renga" autocomplete="given-name" maxlength="40">
+                        <span class="hint">We sign the card with it.</span>
+                    </div>
+
                     <div class="form-group hidden" id="anniversaryYearGroup">
                         <label for="yearsTogether">Years together <span class="opt">(optional)</span></label>
                         <input type="number" id="yearsTogether" placeholder="e.g. 5" min="1" max="100">
@@ -477,8 +483,34 @@
                     </div>
 
                     <details class="more">
-                        <summary>Make it more personal <span>photo, interests, style</span></summary>
+                        <summary>Make it more personal <span>your own line, photo, style</span></summary>
                         <div class="more-body">
+                            <div class="form-group">
+                                <label for="relationType">Who are they to you?</label>
+                                <select id="relationType">
+                                    <option value="friend">Choose one (optional)</option>
+                                    <option value="closefriend">Friend</option>
+                                    <option value="mother">Mother</option>
+                                    <option value="father">Father</option>
+                                    <option value="sister">Sister</option>
+                                    <option value="brother">Brother</option>
+                                    <option value="wife">Wife</option>
+                                    <option value="husband">Husband</option>
+                                    <option value="partner">Partner</option>
+                                    <option value="son">Son</option>
+                                    <option value="daughter">Daughter</option>
+                                    <option value="grandparent">Grandparent</option>
+                                    <option value="colleague">Colleague</option>
+                                    <option value="boss">Manager</option>
+                                    <option value="teacher">Teacher or mentor</option>
+                                </select>
+                                <span class="hint">We add a line that fits when we write the message for you.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="personalNote">A line only you could write</label>
+                                <input type="text" id="personalNote" maxlength="140" placeholder="e.g. I still laugh about our Goa trip every time it rains.">
+                                <span class="hint">A memory, a nickname, an inside joke. It appears on the card exactly as you type it.</span>
+                            </div>
                             <div class="form-group">
                                 <label for="photoFile">Add a photo</label>
                                 <input type="file" id="photoFile" accept="image/*" onchange="handlePhotoUpload()">
@@ -514,10 +546,16 @@
 
                 <div class="preview-section">
                     <div class="section-title">Your card</div>
-                    <div id="cardPreview" class="preview-card">
-                        <div class="card-header"><h2>🎂 Happy Birthday Priya!</h2></div>
-                        <div class="card-body"><div class="card-message">May your year be full of good books, long trips and all the cake you can manage. Happy birthday!</div></div>
-                        <div class="card-footer"><p>Fun &amp; Festive</p></div>
+                    <div id="cardPreview" class="preview-card svc svc-l-letter" lang="en" style="--svc-text: #fff; --svc-muted: rgba(255,255,255,.85); --svc-line: rgba(255,255,255,.4);">
+                        <span class="svc-eyebrow">Fun &amp; Festive</span>
+                        <div class="svc-emoji">🎂</div>
+                        <h2 class="svc-title">Happy Birthday Priya!</h2>
+                        <div class="svc-letter">
+                            <p class="svc-msg card-message">May your year be full of good books, long trips and all the cake you can manage.</p>
+                            <p class="svc-note">I still laugh about our Goa trip every time it rains.</p>
+                            <p class="svc-sign"><span>With love,</span><strong>Arjun</strong></p>
+                        </div>
+                        <div class="svc-brand">💖 Made with love at card.soulvest.ai</div>
                     </div>
                     <div id="sampleCardsGallery" class="sample-note">This is a sample. Your own card appears here as soon as you create it.</div>
 

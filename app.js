@@ -13,8 +13,145 @@ const state = {
     generatedMessage: '',
     yearsTogether: '',
     photoData: null,
-    isSpouse: false
+    isSpouse: false,
+    senderName: '',
+    personalNote: '',
+    cardLayout: 'letter',
+    autoPhoto: false
 };
+
+// ---- Personal touches and card layouts ----
+const CARD_LAYOUT_KEY = 'soulvest_card_layout_v1';
+const CARD_LAYOUTS = [
+    { id: 'letter', label: '💌 Letter' },
+    { id: 'photo', label: '📸 Photo frame' },
+    { id: 'poster', label: '🎨 Poster' }
+];
+try {
+    const savedLayout = localStorage.getItem(CARD_LAYOUT_KEY);
+    if (CARD_LAYOUTS.some(layout => layout.id === savedLayout)) state.cardLayout = savedLayout;
+} catch (error) {
+    // Private browsing: the default layout is used
+}
+
+function svEscape(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// A sentence about what the person means to the sender, added to wishes we write (English only)
+const relationLines = {
+    closefriend: `I'm so glad to call you my friend.`,
+    mother: `Thank you for being the most loving mother anyone could ask for.`,
+    father: `Thank you for being the father I will always look up to.`,
+    sister: `I'm so lucky to have a sister like you.`,
+    brother: `I'm so lucky to have a brother like you.`,
+    wife: `I'm so grateful to share my life with you.`,
+    husband: `I'm so grateful to share my life with you.`,
+    partner: `I'm so grateful to share my life with you.`,
+    spouse: `I'm so grateful to share my life with you.`,
+    son: `You make me prouder every single day.`,
+    daughter: `You make me prouder every single day.`,
+    grandparent: `Your love and blessings mean the world to me.`,
+    family: `Our family is brighter because of you.`,
+    colleague: `It is a pleasure working alongside you.`,
+    boss: `Thank you for your guidance and support.`,
+    teacher: `Thank you for everything you have taught me.`,
+    mentor: `Thank you for everything you have taught me.`
+};
+const formalRelations = new Set(['colleague', 'boss', 'teacher', 'mentor']);
+
+// "Dear ..." and the sign-off, in the card's language
+const cardLetterWords = {
+    en: { dear: 'Dear {name},', love: 'With love,', regards: 'Warm regards,' },
+    ta: { dear: 'அன்புள்ள {name},', love: 'அன்புடன்,', regards: 'வாழ்த்துகளுடன்,' },
+    kn: { dear: 'ಪ್ರೀತಿಯ {name},', love: 'ಪ್ರೀತಿಯಿಂದ,', regards: 'ಶುಭಾಶಯಗಳೊಂದಿಗೆ,' },
+    hi: { dear: 'प्रिय {name},', love: 'प्यार सहित,', regards: 'शुभकामनाओं सहित,' },
+    te: { dear: 'ప్రియమైన {name},', love: 'ప్రేమతో,', regards: 'శుభాకాంక్షలతో,' },
+    ml: { dear: 'പ്രിയപ്പെട്ട {name},', love: 'സ്നേഹത്തോടെ,', regards: 'ആശംസകളോടെ,' }
+};
+
+function ensureCardStyles() {
+    if (document.getElementById('svcStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'svcStyles';
+    style.textContent = `
+#cardPreview.svc{padding:26px 22px 16px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;min-height:0;position:relative;overflow:hidden;--svc-serif:'Fraunces',Georgia,'Times New Roman',serif}
+#cardPreview.svc:not([lang="en"]){--svc-serif:inherit}
+#cardPreview.svc *{box-sizing:border-box}
+#cardPreview.svc p{margin:0}
+.svc-eyebrow{display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--svc-line);color:var(--svc-text)}
+#cardPreview.svc:not([lang="en"]) .svc-eyebrow{letter-spacing:0;text-transform:none;font-size:.78rem}
+.svc-emoji{font-size:2.6rem;line-height:1.25;margin-top:10px}
+#cardPreview.svc .svc-title{font-family:var(--svc-serif);font-size:1.95rem;line-height:1.18;letter-spacing:0;margin:4px 0 0;font-weight:600;color:var(--svc-text)}
+#cardPreview.svc:not([lang="en"]) .svc-title{font-size:1.5rem;line-height:1.5;font-weight:700}
+.svc-pic{background-size:cover;background-position:center;background-color:#fff}
+.svc-letter{width:100%;text-align:left}
+.svc-dear{font-family:var(--svc-serif);font-size:1.15rem;font-weight:600;margin-bottom:8px !important}
+#cardPreview.svc .svc-msg{font-size:1.04rem;line-height:1.65;text-align:inherit;margin:0;min-height:0}
+#cardPreview.svc:not([lang="en"]) .svc-msg{line-height:1.85}
+.svc-note{margin-top:14px !important;padding-left:12px;border-left:3px solid #f2512f;font-style:italic;line-height:1.55}
+.svc-sign{margin-top:18px !important;text-align:right;line-height:1.3}
+.svc-sign span{display:block;font-size:.9rem;opacity:.75}
+.svc-sign strong{font-family:var(--svc-serif);font-size:1.35rem;font-weight:600}
+.svc-brand{margin-top:14px;font-size:.74rem;color:var(--svc-muted)}
+
+.svc-l-letter .svc-pic{width:140px;height:140px;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.25);margin:16px auto -50px;position:relative;z-index:2}
+.svc-l-letter .svc-letter{background:#fffdf8;color:#2b2233;border-radius:18px;padding:26px 22px 22px;margin-top:18px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+.svc-l-letter .svc-pic + .svc-letter{margin-top:0;padding-top:66px}
+
+.svc-l-photo .svc-frame{background:#fff;padding:12px 12px 14px;border-radius:6px;box-shadow:0 16px 30px -14px rgba(0,0,0,.55);transform:rotate(-2deg);margin:18px auto 6px;width:82%;max-width:300px}
+.svc-l-photo .svc-pic{width:100%;height:0;padding-bottom:86%}
+.svc-l-photo .svc-noimg{font-size:4.4rem;line-height:1.5;background:#fff3e2;border-radius:4px}
+#cardPreview.svc-l-photo .svc-title{color:#2b2233;font-size:1.3rem;margin-top:10px}
+#cardPreview.svc-l-photo:not([lang="en"]) .svc-title{font-size:1.1rem}
+.svc-l-photo .svc-letter{color:var(--svc-text);text-align:center;margin-top:16px}
+.svc-l-photo .svc-note{border-left:0;padding-left:0}
+.svc-l-photo .svc-sign{text-align:center}
+
+#cardPreview.svc-l-poster{align-items:flex-start;text-align:left;padding:28px 24px 16px}
+.svc-l-poster .svc-emoji{font-size:3.4rem}
+#cardPreview.svc-l-poster .svc-title{font-size:2.4rem;line-height:1.08}
+#cardPreview.svc-l-poster:not([lang="en"]) .svc-title{font-size:1.7rem;line-height:1.45}
+.svc-l-poster .svc-pic{width:100%;height:0;padding-bottom:52%;border-radius:16px;margin-top:16px;box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}
+.svc-l-poster .svc-letter{color:var(--svc-text);margin-top:18px;padding-left:14px;border-left:3px solid var(--svc-line)}
+.svc-l-poster .svc-note{border-left:0;padding-left:0}
+.svc-l-poster .svc-brand{align-self:center}
+
+#svcLayouts{margin:14px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#svcLayouts b{font-size:.9rem;margin-right:2px;color:#27173a}
+#svcLayouts button{background:#fff;border:1.5px solid #ecdfd0;color:#27173a;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;cursor:pointer;width:auto;margin:0;box-shadow:none}
+#svcLayouts button[aria-pressed="true"]{background:#27173a;border-color:#27173a;color:#fff}
+@media (max-width:480px){#cardPreview.svc{padding:22px 16px 14px}#cardPreview.svc .svc-title{font-size:1.6rem}#cardPreview.svc-l-poster .svc-title{font-size:1.95rem}.svc-l-letter .svc-letter{padding-left:18px;padding-right:18px}}
+`;
+    document.head.appendChild(style);
+}
+ensureCardStyles();
+
+// Buttons under the finished card that switch its layout
+function renderLayoutPicker() {
+    const cardPreview = document.getElementById('cardPreview');
+    if (!cardPreview) return;
+    let picker = document.getElementById('svcLayouts');
+    if (!picker) {
+        picker = document.createElement('div');
+        picker.id = 'svcLayouts';
+        picker.setAttribute('role', 'group');
+        picker.setAttribute('aria-label', 'Card layout');
+        cardPreview.insertAdjacentElement('afterend', picker);
+        picker.addEventListener('click', event => {
+            const button = event.target.closest('button[data-layout]');
+            if (!button) return;
+            state.cardLayout = button.dataset.layout;
+            try { localStorage.setItem(CARD_LAYOUT_KEY, state.cardLayout); } catch (error) { /* not saved */ }
+            renderCard();
+            renderLayoutPicker();
+        });
+    }
+    picker.innerHTML = '<b>Layout</b>' + CARD_LAYOUTS.map(layout =>
+        `<button type="button" data-layout="${layout.id}" aria-pressed="${layout.id === state.cardLayout}">${layout.label}</button>`
+    ).join('');
+}
 
 const CARD_LANGUAGE_KEY = 'soulvest_card_lang_v1';
 
@@ -514,6 +651,8 @@ function initializeDraftFeature() {
         { id: 'customHobbies', eventType: 'input' },
         { id: 'relationType', eventType: 'change' },
         { id: 'messageTone', eventType: 'change' },
+        { id: 'senderName', eventType: 'input' },
+        { id: 'personalNote', eventType: 'input' },
         { id: 'userMessage', eventType: 'input' },
         { id: 'designPreference', eventType: 'input' }
     ];
@@ -544,6 +683,8 @@ function saveDraft() {
             designPreference: document.getElementById('designPreference')?.value?.trim() || '',
             yearsTogether: document.getElementById('yearsTogether')?.value?.trim() || '',
             isSpouse: document.getElementById('isSpouse')?.checked || false,
+            senderName: document.getElementById('senderName')?.value?.trim() || '',
+            personalNote: document.getElementById('personalNote')?.value?.trim() || '',
             updatedAt: Date.now()
         };
 
@@ -588,6 +729,10 @@ function restoreDraft() {
         }
         document.getElementById('userMessage').value = draft.userMessage || '';
         document.getElementById('designPreference').value = draft.designPreference || '';
+        const senderNameField = document.getElementById('senderName');
+        if (senderNameField) senderNameField.value = draft.senderName || '';
+        const personalNoteField = document.getElementById('personalNote');
+        if (personalNoteField) personalNoteField.value = draft.personalNote || '';
 
         const yearsField = document.getElementById('yearsTogether');
         if (yearsField) {
@@ -800,12 +945,14 @@ function handlePhotoUpload() {
     const file = document.getElementById('photoFile').files[0];
     if (!file) {
         state.photoData = null;
+        state.autoPhoto = false;
         return;
     }
     
     const reader = new FileReader();
     reader.onload = (e) => {
         state.photoData = e.target.result;
+        state.autoPhoto = false;
         saveDraft();
         if (state.generatedMessage) {
             renderCard();
@@ -901,6 +1048,8 @@ function hydrateStateFromForm() {
     state.relationType = document.getElementById('relationType')?.value || 'friend';
     state.messageTone = document.getElementById('messageTone')?.value || 'balanced';
     state.yearsTogether = document.getElementById('yearsTogether')?.value.trim() || '';
+    state.senderName = document.getElementById('senderName')?.value.trim() || '';
+    state.personalNote = document.getElementById('personalNote')?.value.trim() || '';
     state.selectedHobbies = Array.from(
         document.querySelectorAll('#hobbiesContainer input[type="checkbox"]:checked')
     ).map(cb => cb.value);
@@ -1342,6 +1491,13 @@ async function generateCard() {
         }
     }
     
+    // A picture we picked for an earlier card must not follow the sender to a different occasion
+    if (state.autoPhoto) {
+        state.photoData = null;
+        state.autoPhoto = false;
+    }
+    const hasOwnPhoto = Boolean(state.photoData);
+
     showMessage('Generating card...', 'loading');
     
     try {
@@ -1366,7 +1522,7 @@ async function generateCard() {
                 messageMode = 'template fallback';
             }
         } else {
-            state.generatedMessage = applyToneToMessage(state.userMessage);
+            state.generatedMessage = applyToneToMessage(state.userMessage, true);
         }
 
         if (!state.photoData) {
@@ -1397,6 +1553,7 @@ async function generateCard() {
             }
         }
 
+        state.autoPhoto = !hasOwnPhoto && Boolean(state.photoData);
         addMessageToHistory(state.generatedMessage);
 
         // GA4 Event: Card Generated
@@ -1409,6 +1566,7 @@ async function generateCard() {
         }
 
         renderCard();
+        renderLayoutPicker();
         showMessage('Card generated successfully! ✨', 'success');
         document.getElementById('exportButtons').classList.remove('hidden');
         showSharingAndGallery();
@@ -1500,16 +1658,16 @@ function renderCard() {
     const themePalette = getThemeTextPalette(designTheme.gradient);
     cardPreview.style.color = themePalette.textColor;
     
-    let photoHTML = '';
-    if (state.photoData) {
-        photoHTML = `<div style="margin: 20px auto; text-align: center;"><img src="${state.photoData}" style="width: 280px; height: 280px; object-fit: cover; border-radius: 15px; border: 4px solid rgba(255,255,255,0.5); box-shadow: 0 8px 16px rgba(0,0,0,0.3);"></div>`;
-    } else if (festivalEvents.has(state.eventType)) {
-        const generatedFestivalImage = getFestivalImageData(state.eventType);
-        if (generatedFestivalImage) {
-            photoHTML = `<div style="margin: 20px auto; text-align: center;"><img src="${generatedFestivalImage}" alt="${getEventDisplayName()} greeting" style="width: 280px; height: 280px; object-fit: cover; border-radius: 15px; border: 4px solid rgba(255,255,255,0.5); box-shadow: 0 8px 16px rgba(0,0,0,0.3);"></div>`;
-        }
+    let photoSource = state.photoData || '';
+    let photoIsOwn = Boolean(photoSource) && !state.autoPhoto;
+    if (!photoSource && festivalEvents.has(state.eventType)) {
+        photoSource = getFestivalImageData(state.eventType) || '';
     }
-    
+    // The letter layout keeps the round picture for the sender's own photo
+    if ((state.cardLayout || 'letter') === 'letter' && !photoIsOwn) {
+        photoSource = '';
+    }
+
     // Customize header based on event type
     let headerText = `${state.eventType.charAt(0).toUpperCase() + state.eventType.slice(1)} for ${state.recipientName}`;
     const headerEmoji = designTheme.emoji;
@@ -1563,20 +1721,42 @@ function renderCard() {
         cardPreview.setAttribute('lang', 'en');
     }
     
-    cardPreview.innerHTML = `
-        <div class="card-header" style="border-bottom-color: ${themePalette.borderColor};">
-            <h2>${headerEmoji} ${headerText}</h2>
-        </div>
-        <div class="card-body">
-            ${photoHTML}
-            <div class="card-message" style="color: ${themePalette.textColor};">${state.generatedMessage}</div>
-        </div>
-        <div class="card-footer" style="color: ${themePalette.mutedTextColor}; opacity: 1;">
-            <p style="color: ${themePalette.textColor};">${designTheme.tagline}</p>
-            <p style="margin-top: 10px; font-size: 0.9em; font-style: italic; opacity: 0.9; color: ${themePalette.mutedTextColor};">💖 Made with love at card.soulvest.ai</p>
-        </div>
-    `;
-    
+    // The letter: greeting line, wishes, the sender's own line and signature
+    const words = cardLetterWords[cardLanguage] || cardLetterWords.en;
+    const isFormal = formalRelations.has(state.relationType) || state.messageTone === 'formal';
+    const messageNamesThem = state.generatedMessage.toLowerCase().includes(state.recipientName.toLowerCase());
+    const dearHTML = messageNamesThem ? '' : `<p class="svc-dear">${svEscape(words.dear.replace('{name}', state.recipientName))}</p>`;
+    const noteHTML = state.personalNote ? `<p class="svc-note">${svEscape(state.personalNote)}</p>` : '';
+    const signHTML = state.senderName
+        ? `<p class="svc-sign"><span>${isFormal ? words.regards : words.love}</span><strong>${svEscape(state.senderName)}</strong></p>`
+        : '';
+    const letterHTML = `<div class="svc-letter">${dearHTML}<p class="svc-msg card-message">${state.generatedMessage}</p>${noteHTML}${signHTML}</div>`;
+    const eyebrowHTML = `<span class="svc-eyebrow">${designTheme.tagline}</span>`;
+    const titleHTML = `<h2 class="svc-title">${headerText}</h2>`;
+    const picHTML = photoSource ? '<div class="svc-pic" role="img"></div>' : '';
+    const brandHTML = '<div class="svc-brand">💖 Made with love at card.soulvest.ai</div>';
+
+    const layout = CARD_LAYOUTS.some(item => item.id === state.cardLayout) ? state.cardLayout : 'letter';
+    ensureCardStyles();
+    cardPreview.className = `preview-card svc svc-l-${layout}`;
+    cardPreview.style.setProperty('--svc-text', themePalette.textColor);
+    cardPreview.style.setProperty('--svc-muted', themePalette.mutedTextColor);
+    cardPreview.style.setProperty('--svc-line', themePalette.borderColor);
+
+    if (layout === 'photo') {
+        const frameInner = photoSource ? picHTML : `<div class="svc-noimg">${headerEmoji}</div>`;
+        cardPreview.innerHTML = `${eyebrowHTML}<div class="svc-frame">${frameInner}${titleHTML}</div>${letterHTML}${brandHTML}`;
+    } else if (layout === 'poster') {
+        cardPreview.innerHTML = `${eyebrowHTML}<div class="svc-emoji">${headerEmoji}</div>${titleHTML}${picHTML}${letterHTML}${brandHTML}`;
+    } else {
+        cardPreview.innerHTML = `${eyebrowHTML}<div class="svc-emoji">${headerEmoji}</div>${titleHTML}${picHTML}${letterHTML}${brandHTML}`;
+    }
+    const picElement = cardPreview.querySelector('.svc-pic');
+    if (picElement) {
+        picElement.style.backgroundImage = `url("${photoSource}")`;
+        picElement.setAttribute('aria-label', `${getEventDisplayName()} picture`);
+    }
+
     // Hide sample cards gallery and show export/sharing sections
     const sampleGallery = document.getElementById('sampleCardsGallery');
     if (sampleGallery) {
@@ -1595,24 +1775,17 @@ function getEventTag() {
     return getEventDisplayName().replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '') || 'SpecialEvent';
 }
 
-function applyToneToMessage(message) {
+function applyToneToMessage(message, isOwnWords = false) {
     if (!message) return message;
     // The tone tweaks below add English phrases, so leave other languages untouched
     if (getCardLanguage() !== 'en') return message.replace(/\s+/g, ' ').trim();
 
-    const relationLabels = {
-        friend: 'friend',
-        family: 'family member',
-        spouse: 'partner',
-        colleague: 'colleague',
-        mentor: 'mentor'
-    };
-
     let tunedMessage = message;
 
-    if (state.relationType && state.relationType !== 'friend') {
-        const relationLabel = relationLabels[state.relationType] || state.relationType;
-        tunedMessage = `${tunedMessage} You are such a wonderful ${relationLabel}.`;
+    // Never add our sentence to words the sender typed
+    const relationLine = relationLines[state.relationType];
+    if (!isOwnWords && relationLine && !tunedMessage.includes(relationLine)) {
+        tunedMessage = `${tunedMessage} ${relationLine}`;
     }
 
     switch (state.messageTone) {
@@ -1648,6 +1821,8 @@ function generateAnotherMessage() {
     state.customEventEmoji = document.getElementById('customEventEmoji')?.value.trim() || '🎉';
     state.relationType = document.getElementById('relationType')?.value || 'friend';
     state.messageTone = document.getElementById('messageTone')?.value || 'balanced';
+    state.senderName = document.getElementById('senderName')?.value.trim() || '';
+    state.personalNote = document.getElementById('personalNote')?.value.trim() || '';
 
     if (!state.recipientName || !state.eventType) {
         showMessage('Fill recipient and event before regenerating message', 'error');
